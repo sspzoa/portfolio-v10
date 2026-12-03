@@ -29,28 +29,20 @@ export function EntryList<T>(props: { items: T[]; children: (item: T) => JSX.Ele
   );
 }
 
-const currentRing = "ring-2 ring-accent ring-offset-2 ring-offset-canvas";
-
-export function EntryIcon(props: {
-  src: string | null;
-  label: string;
-  variant?: keyof typeof iconVariants;
-  current?: boolean;
-}) {
+export function EntryIcon(props: { src: string | null; label: string; variant?: keyof typeof iconVariants }) {
   const variant = () => iconVariants[props.variant ?? "entry"];
-  const tile = () => (props.current ? `${variant().tile} ${currentRing}` : variant().tile);
   return (
     <Show
       when={props.src}
       fallback={
         <div
           aria-hidden="true"
-          class={`grid select-none place-items-center bg-surface font-semibold text-caption text-muted ${tile()}`}>
+          class={`grid select-none place-items-center bg-surface font-semibold text-caption text-muted ${variant().tile}`}>
           {Array.from(props.label)[0]}
         </div>
       }>
       {(src) => (
-        <div class={`border border-tile-line bg-tile ${tile()}`}>
+        <div class={`border border-tile-line bg-tile ${variant().tile}`}>
           <img
             src={src()}
             alt=""
