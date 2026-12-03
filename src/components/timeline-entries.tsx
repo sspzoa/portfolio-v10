@@ -20,6 +20,12 @@ const connectorClass = [
   "max-sm:after:left-[calc(1.25rem-1px)] story:after:block story:after:animate-spine last:after:hidden",
 ].join(" ");
 
+const ringClass = [
+  "relative view-timeline-ring-center",
+  "before:absolute before:-inset-1.5 before:-z-1 before:rounded-[1.25rem] before:border-2 before:border-accent",
+  "before:bg-canvas before:content-empty max-sm:before:rounded-[1rem] story:before:animate-ring",
+].join(" ");
+
 function compareDates(a: string | null, b: string | null, missing: number) {
   if (a === b) return 0;
   if (a === null) return missing;
@@ -44,7 +50,12 @@ export function TimelineEntries<T extends TimelineItem>(props: { items: T[]; lab
         {(item) => (
           <li
             class={`break-anywhere reveal relative z-1 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 max-sm:grid-cols-[2.5rem_minmax(0,1fr)] max-sm:gap-x-4 print:break-inside-avoid ${connectorClass}`}>
-            <EntryIcon src={item.logo} label={item.organization || props.label(item)} variant="timeline" />
+            <EntryIcon
+              src={item.logo}
+              label={item.organization || props.label(item)}
+              variant="timeline"
+              class={isOngoing(item.startDate, item.endDate) ? ringClass : ""}
+            />
             <div class="min-w-0">
               <div class="flex items-baseline justify-between gap-x-6 gap-y-1 max-sm:flex-col">
                 <div class="flex min-w-0 flex-col gap-0.5">

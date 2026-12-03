@@ -117,6 +117,7 @@ export default defineConfig({
         "reveal-card": "{from{opacity:0;transform:translateY(3rem) scale(0.94)}to{opacity:1;transform:none}}",
         statement: "{from{opacity:0.12;transform:translateY(1.25rem)}to{opacity:1;transform:none}}",
         spine: "{from{transform:scaleY(0)}to{transform:scaleY(1)}}",
+        ring: "{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:none}}",
         "hero-recede": "{to{opacity:0;transform:translateY(-6svh) scale(0.86)}}",
         "hero-drift": "{to{opacity:0;transform:translate(var(--drift-x),var(--drift-y)) scale(1.3)}}",
         "hero-cue": "{to{opacity:0}}",
@@ -136,6 +137,7 @@ export default defineConfig({
         "reveal-card": "1ms",
         statement: "1ms",
         spine: "1ms",
+        ring: "1ms",
         "hero-recede": "1ms",
         "hero-drift": "1ms",
         "hero-cue": "1ms",
@@ -152,6 +154,7 @@ export default defineConfig({
         reveal: "var(--ease-out)",
         "reveal-card": "var(--ease-out)",
         spine: "linear",
+        ring: "linear",
       },
       counts: { "cue-bounce": 3 },
       properties: {
@@ -165,6 +168,7 @@ export default defineConfig({
         "reveal-card": scrollDriven("view(block 0px)", "entry 0px entry 18rem"),
         statement: scrollDriven("view(block 0px)", "cover 4% cover 34%"),
         spine: scrollDriven("view(block 0px 50%)", "entry-crossing 0% entry-crossing 100%"),
+        ring: scrollDriven("--ring", "entry-crossing 0% entry-crossing 100%"),
         "hero-recede": scrollDriven("--hero", "exit-crossing 0% exit-crossing 14%"),
         "hero-drift": scrollDriven("--hero", "exit-crossing 0% exit-crossing 14%"),
         "hero-cue": scrollDriven("--hero", "exit-crossing 0% exit-crossing 3%"),
@@ -175,11 +179,11 @@ export default defineConfig({
   },
   rules: [
     [
-      /^view-timeline-([a-z]+)$/,
-      ([, name]) => ({
+      /^view-timeline-([a-z]+)(-center)?$/,
+      ([, name, center]) => ({
         "view-timeline-name": `--${name}`,
         "view-timeline-axis": "block",
-        "view-timeline-inset": "0px",
+        "view-timeline-inset": center ? "0px 50%" : "0px",
       }),
     ],
   ],
