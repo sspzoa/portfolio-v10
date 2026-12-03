@@ -1,0 +1,22 @@
+Moneygraphy typeface (머니그라피 서체), version 1.1
+© 2024 Viva Republica. All rights reserved. Moneygraphy is a trademark of Viva Republica.
+Designed by yang-jang (스튜디오 양장점) and eighttype (에잇타입).
+
+Files in this directory are byte-for-byte copies of the official web fonts:
+  Moneygraphy-Rounded-1.1.woff2  sha256 08d24185dda52eb19197234cfce1dc745e44e8191dd31c85760de2f8d580a8cd
+  Moneygraphy-Pixel_1.1.woff2    sha256 d3152abdbdc2c082ccfc3870f21fbc5827bc6745d14e111db307e13023d39fd3
+
+Source: https://toss.im/moneygraphy-font
+  https://static.toss.im/assets/homepage/moneygraphy-font/font/Moneygraphy-Rounded-1.1.woff2
+  https://static.toss.im/assets/homepage/moneygraphy-font/font/Moneygraphy-Pixel_1.1.woff2
+Retrieved 2026-12-03. The official package (Moneygraphy-1.1.zip, "WOFF EOT" folder) ships the same two files.
+
+License, as published on the source page:
+  "머니그라피 서체는 개인, 기업 사용자 모두 무료로 자유롭게 사용할 수 있습니다. 단, 머니그라피 서체의
+  저작권을 포함한 모든 권리는 (주)비바리퍼블리카에 있으며 서체를 수정하거나 재배포할 수 없습니다."
+  Individuals and companies may use the typeface freely at no charge. All rights, including copyright,
+  belong to Viva Republica Inc. The typeface may not be modified or redistributed.
+
+The files are served only as web fonts for sspzoa.io and are not covered by this repository's
+AGPL-3.0 license. Do not subset, convert, rename, or redistribute them. To obtain the typeface,
+download it from the source page.

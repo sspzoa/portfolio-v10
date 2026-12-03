@@ -1,6 +1,23 @@
 @import "@unocss/reset/tailwind-v4.css";
 
 @import "./tokens.css";
+@import "./tossface.css";
+
+@font-face {
+  font-family: "Moneygraphy Rounded";
+  src: url("/fonts/moneygraphy/Moneygraphy-Rounded-1.1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Moneygraphy Pixel";
+  src: url("/fonts/moneygraphy/Moneygraphy-Pixel_1.1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 html {
   scroll-padding-top: var(--space-8);
