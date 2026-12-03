@@ -20,9 +20,7 @@
       "Supabase 환경 변수를 비워 실행해 CMS 게시본이 아닌 저장소의 기본 콘텐츠(src/content)와 public 이미지를 사용함",
       "next dev 의 개발 도구 표시(nextjs-portal)는 캡처 전에 DOM 에서 제거함. 앱 UI 는 건드리지 않음"
     ],
-    "notVerified": [
-      "운영 CMS 게시 콘텐츠와 기본 콘텐츠가 첫 화면에서 같은지는 확인하지 않음"
-    ]
+    "notVerified": ["운영 CMS 게시 콘텐츠와 기본 콘텐츠가 첫 화면에서 같은지는 확인하지 않음"]
   },
   "limitations": [
     "logo.svg 와 favicon.svg 는 원본 벡터가 없어 래스터를 기준으로 다시 그린 것. 직선 글자와 육각형은 측정값으로 작도하고 S 와 B 는 베지에 곡선으로 맞춤",
