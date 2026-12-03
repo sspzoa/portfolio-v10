@@ -13,7 +13,6 @@ const layouts = {
 export function Section<T>(props: {
   id: string;
   title: string;
-  emoji: string;
   result: SectionResult<T>;
   layout?: keyof typeof layouts;
   children: (data: NonNullable<T>) => JSX.Element;
@@ -29,11 +28,11 @@ export function Section<T>(props: {
       <section
         aria-labelledby={`${props.id}-title`}
         class={`py-24 [counter-increment:chapter] max-sm:py-16 print:py-8 ${layout().section}`}>
-        <div class={`print:break-after-avoid ${layout().heading}`}>
-          <div aria-hidden="true" class="flex items-center gap-3">
-            <span class="rounded-full bg-accent px-2.5 font-pixel text-caption text-on-accent leading-6 before:content-[counter(chapter,decimal-leading-zero)]" />
-            <span class="story:animate-reveal-pop font-emoji text-[1.75rem] leading-none">{props.emoji}</span>
-          </div>
+        <div class={`print:break-inside-avoid print:break-after-avoid ${layout().heading}`}>
+          <span
+            aria-hidden="true"
+            class="block w-fit rounded-full bg-accent px-2.5 font-pixel text-caption text-on-accent leading-6 before:content-[counter(chapter,decimal-leading-zero)]"
+          />
           <h2 id={`${props.id}-title`} class="mt-4 story:animate-reveal font-display font-normal text-chapter">
             {props.title}
           </h2>

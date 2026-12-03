@@ -21,31 +21,31 @@ export function PortfolioPage(props: { data: RenderedPortfolioData }) {
       <ProfileHeader />
       <div class="relative z-1 pin:-mt-[100svh] rounded-t-sheet bg-canvas">
         <main class="page-column [counter-reset:chapter]">
-          <Section id="about" title="소개" emoji="💡" result={props.data.about}>
+          <Section id="about" title="소개" result={props.data.about}>
             {(about) => <RichText variant="statement">{about.content}</RichText>}
           </Section>
-          <Section id="projects" title="프로젝트" emoji="📦" result={props.data.projects} layout="wide">
+          <Section id="projects" title="프로젝트" result={props.data.projects} layout="wide">
             {(items) => <ProjectsContent items={items} />}
           </Section>
-          <Section id="careers" title="경력" emoji="👔" result={props.data.careers}>
+          <Section id="careers" title="경력" result={props.data.careers}>
             {(items) => <TimelineEntries items={items} label={(item) => item.role} />}
           </Section>
-          <Section id="skills" title="기술" emoji="🧰" result={props.data.skills}>
+          <Section id="skills" title="기술" result={props.data.skills}>
             {(items) => <SkillsContent items={items} />}
           </Section>
-          <Section id="awards" title="수상" emoji="🏆" result={props.data.awards}>
+          <Section id="awards" title="수상" result={props.data.awards}>
             {(items) => <AwardsContent items={items} />}
           </Section>
-          <Section id="experiences" title="경험" emoji="👥" result={props.data.experiences}>
+          <Section id="experiences" title="경험" result={props.data.experiences}>
             {(items) => <TimelineEntries items={items} label={(item) => item.role} />}
           </Section>
-          <Section id="education" title="학력" emoji="🎒" result={props.data.education}>
+          <Section id="education" title="학력" result={props.data.education}>
             {(items) => <TimelineEntries items={items} label={(item) => item.department} />}
           </Section>
-          <Section id="certificates" title="자격증" emoji="📜" result={props.data.certificates}>
+          <Section id="certificates" title="자격증" result={props.data.certificates}>
             {(items) => <CertificatesContent items={items} />}
           </Section>
-          <Section id="activities" title="활동" emoji="🎫" result={props.data.activities}>
+          <Section id="activities" title="활동" result={props.data.activities}>
             {(items) => (
               <RecordEntries
                 items={items}
