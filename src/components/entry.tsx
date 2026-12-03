@@ -1,6 +1,6 @@
 import { For, type JSX, Show } from "solid-js";
 import { RichText } from "~/components/rich-text";
-import { formatPeriod } from "~/lib/format-date";
+import { formatPeriod, isOngoing } from "~/lib/format-date";
 import type { RenderedHtml } from "~/lib/portfolio/types";
 
 const iconVariants = {
@@ -29,20 +29,28 @@ export function EntryList<T>(props: { items: T[]; children: (item: T) => JSX.Ele
   );
 }
 
-export function EntryIcon(props: { src: string | null; label: string; variant?: keyof typeof iconVariants }) {
+const currentRing = "ring-2 ring-accent ring-offset-2 ring-offset-canvas";
+
+export function EntryIcon(props: {
+  src: string | null;
+  label: string;
+  variant?: keyof typeof iconVariants;
+  current?: boolean;
+}) {
   const variant = () => iconVariants[props.variant ?? "entry"];
+  const tile = () => (props.current ? `${variant().tile} ${currentRing}` : variant().tile);
   return (
     <Show
       when={props.src}
       fallback={
         <div
           aria-hidden="true"
-          class={`grid select-none place-items-center bg-surface font-semibold text-caption text-muted ${variant().tile}`}>
+          class={`grid select-none place-items-center bg-surface font-semibold text-caption text-muted ${tile()}`}>
           {Array.from(props.label)[0]}
         </div>
       }>
       {(src) => (
-        <div class={`border border-tile-line bg-tile ${variant().tile}`}>
+        <div class={`border border-tile-line bg-tile ${tile()}`}>
           <img
             src={src()}
             alt=""
@@ -96,7 +104,7 @@ export function Period(props: { start: string | null; end: string | null; ongoin
   return (
     <DateLabel
       value={formatPeriod(props.start, props.end, { ongoing: props.ongoing })}
-      current={Boolean(props.ongoing && props.start && !props.end)}
+      current={Boolean(props.ongoing) && isOngoing(props.start, props.end)}
     />
   );
 }

@@ -4,6 +4,10 @@ export function formatDate(value: string | null | undefined): string | null {
   return match ? `${match[1]}.${match[2]}` : null;
 }
 
+export function isOngoing(start: string | null, end: string | null): boolean {
+  return Boolean(start && !end);
+}
+
 export function formatPeriod(
   start: string | null,
   end: string | null,
