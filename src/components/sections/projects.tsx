@@ -1,10 +1,22 @@
 import { createMemo, For, Show } from "solid-js";
-import { DetailDialog } from "~/components/detail-dialog";
+import { DetailDialog, showDialog } from "~/components/detail-dialog";
 import { EntryIcon } from "~/components/entry";
 import { GroupDisclosure } from "~/components/group-disclosure";
 import { RichText } from "~/components/rich-text";
 import { formatPeriod } from "~/lib/format-date";
 import type { RenderedProject } from "~/lib/portfolio/types";
+
+const cardButtonClass = [
+  "cursor-pointer text-left [-webkit-tap-highlight-color:transparent] after:absolute after:inset-0 after:content-empty",
+  "focus-visible:outline-none focus-visible:after:[outline:2px_solid_var(--accent-text)] focus-visible:after:outline-offset-4",
+  "print:after:hidden",
+].join(" ");
+
+const columnStaggerClass = [
+  "at-sm:even:story:[animation-range:entry_3rem_entry_16rem]",
+  "lg:[&:nth-child(3n+2)]:story:[animation-range:entry_3rem_entry_16rem]",
+  "lg:[&:nth-child(3n)]:story:[animation-range:entry_6rem_entry_19rem]",
+].join(" ");
 
 function projectMetadata(project: RenderedProject) {
   return [
@@ -23,7 +35,7 @@ function ProjectTags(props: { tags: string[] }) {
           {(tag) => (
             <li
               title={tag}
-              class="max-w-full truncate rounded-ui border border-line px-2 text-caption text-secondary leading-6 tracking-normal">
+              class="max-w-full truncate rounded-full bg-surface px-3 text-caption text-secondary leading-7 tracking-normal">
               {tag}
             </li>
           )}
@@ -52,7 +64,7 @@ function ProjectDialog(props: {
             alt={`${props.project.name} 커버 이미지`}
             loading="lazy"
             decoding="async"
-            class="aspect-video w-full rounded-tile border border-line bg-surface object-cover"
+            class="aspect-video w-full rounded-[1.25rem] border border-line bg-surface object-cover"
           />
         )}
       </Show>
@@ -73,75 +85,112 @@ function ProjectDialog(props: {
   );
 }
 
-function ProjectCard(props: { project: RenderedProject }) {
-  let dialog!: HTMLDialogElement;
-  const id = () => `project-${props.project.id}`;
+function ProjectCover(props: { project: RenderedProject; class: string }) {
   return (
-    <li class="group reveal relative print:break-inside-avoid [&:first-child:nth-last-child(odd)]:col-span-full">
-      <div class="aspect-video overflow-hidden rounded-tile border border-line bg-surface">
-        <Show
-          when={props.project.coverImage}
-          fallback={
-            <div
-              aria-hidden="true"
-              class="grid size-full select-none place-items-center px-6 text-center font-semibold text-muted text-section">
-              {props.project.name}
-            </div>
-          }>
-          {(cover) => (
-            <img
-              src={cover()}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              class="size-full object-cover motion-safe:group-hover:scale-[1.03] motion-safe:[transition:transform_var(--duration-slow)_var(--ease-out)]"
-            />
-          )}
-        </Show>
-      </div>
-      <button
-        type="button"
-        commandfor={`${id()}-dialog`}
-        command="show-modal"
-        onClick={() => {
-          if (!dialog.open) dialog.showModal();
-        }}
-        aria-label={props.project.name}
-        aria-describedby={`${id()}-meta ${id()}-summary`}
-        aria-haspopup="dialog"
-        class="peer absolute inset-0 cursor-pointer rounded-tile focus-visible:rounded-tile print:hidden"
-      />
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-px flex flex-col gap-3 rounded-[calc(var(--radius-tile)-1px)] bg-[color-mix(in_srgb,var(--canvas)_85%,transparent)] p-5 opacity-0 backdrop-blur-md [transition:opacity_var(--duration-base)_var(--ease-out)] group-hover:opacity-100 peer-focus-visible:opacity-100 max-sm:p-4 sm:group-[:first-child:nth-last-child(odd)]:justify-end print:static print:mt-3 print:rounded-none print:bg-transparent print:p-0 print:opacity-100 print:backdrop-blur-none">
-        <div class="flex items-center gap-3">
-          <EntryIcon src={props.project.iconImage} label={props.project.name} />
-          <div class="flex min-w-0 flex-col gap-0.5">
-            <p class="entry-title">{props.project.name}</p>
-            <p id={`${id()}-meta`} class="text-caption text-secondary">
-              {projectMetadata(props.project)}
-            </p>
+    <div class={`aspect-video overflow-hidden rounded-[1.25rem] border border-line ${props.class}`}>
+      <Show
+        when={props.project.coverImage}
+        fallback={
+          <div
+            aria-hidden="true"
+            class="grid size-full select-none place-items-center px-6 text-center font-display text-heading text-muted">
+            {props.project.name}
           </div>
+        }>
+        {(cover) => (
+          <img
+            src={cover()}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            class="size-full object-cover motion-safe:group-hover:scale-[1.03] motion-safe:[transition:transform_var(--duration-slow)_var(--ease-out)]"
+          />
+        )}
+      </Show>
+    </div>
+  );
+}
+
+function ProjectSummary(props: { project: RenderedProject }) {
+  return (
+    <Show when={props.project.shortDescription}>
+      {(html) => (
+        <div class="[&_a]:relative [&_a]:z-1">
+          <RichText>{html()}</RichText>
         </div>
-        <Show when={props.project.shortDescription}>
-          {(html) => (
-            <div id={`${id()}-summary`}>
-              <RichText>{html()}</RichText>
-            </div>
-          )}
-        </Show>
-      </div>
-      <ProjectDialog project={props.project} id={`${id()}-dialog`} ref={dialog} />
+      )}
+    </Show>
+  );
+}
+
+function FeatureCard(props: { project: RenderedProject; index: number }) {
+  let dialog!: HTMLDialogElement;
+  const id = () => `project-${props.project.id}-dialog`;
+  return (
+    <li
+      style={{ "--stack-index": props.index }}
+      class="reveal-card relative stack:sticky stack:top-[calc(var(--stack-top)+var(--stack-index)*var(--stack-peek))] focus-within:z-1 print:break-inside-avoid">
+      <article class="group relative grid h-full stack:origin-top stack:animate-stack-recede gap-5 rounded-card border border-line bg-surface p-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-10 lg:p-10">
+        <ProjectCover project={props.project} class="bg-canvas lg:order-last" />
+        <div class="flex min-w-0 flex-col items-start gap-3 px-2 pb-2 lg:gap-4 lg:p-0">
+          <div class="flex items-center gap-3">
+            <EntryIcon src={props.project.iconImage} label={props.project.name} />
+            <p class="meta-label">{projectMetadata(props.project)}</p>
+          </div>
+          <h3 class="break-anywhere break-keep font-display font-normal text-title">
+            <button
+              type="button"
+              commandfor={id()}
+              command="show-modal"
+              onClick={() => showDialog(dialog)}
+              aria-haspopup="dialog"
+              class={`after:rounded-card ${cardButtonClass}`}>
+              {props.project.name}
+            </button>
+          </h3>
+          <ProjectSummary project={props.project} />
+          <span
+            aria-hidden="true"
+            class="mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-canvas px-4 font-semibold text-caption [transition:background-color_var(--duration-fast),color_var(--duration-fast)] group-hover:bg-ink group-hover:text-canvas print:hidden">
+            자세히 보기
+            <span class="font-text">→</span>
+          </span>
+        </div>
+      </article>
+      <ProjectDialog project={props.project} id={id()} ref={dialog} />
     </li>
   );
 }
 
-function ProjectGallery(props: { items: RenderedProject[] }) {
+function ProjectCard(props: { project: RenderedProject }) {
+  let dialog!: HTMLDialogElement;
+  const id = () => `project-${props.project.id}-dialog`;
   return (
-    <ul role="list" class="grid grid-cols-2 gap-6 max-sm:grid-cols-1 max-sm:gap-4">
-      <For each={props.items}>{(project) => <ProjectCard project={project} />}</For>
-    </ul>
+    <li class={`group reveal relative flex flex-col gap-3 print:break-inside-avoid ${columnStaggerClass}`}>
+      <ProjectCover project={props.project} class="bg-surface" />
+      <div class="flex items-center gap-3 px-1">
+        <EntryIcon src={props.project.iconImage} label={props.project.name} />
+        <div class="flex min-w-0 flex-col gap-0.5">
+          <h3 class="entry-title">
+            <button
+              type="button"
+              commandfor={id()}
+              command="show-modal"
+              onClick={() => showDialog(dialog)}
+              aria-haspopup="dialog"
+              class={`after:rounded-[1.25rem] ${cardButtonClass}`}>
+              {props.project.name}
+            </button>
+          </h3>
+          <p class="meta-label">{projectMetadata(props.project)}</p>
+        </div>
+      </div>
+      <div class="px-1">
+        <ProjectSummary project={props.project} />
+      </div>
+      <ProjectDialog project={props.project} id={id()} ref={dialog} />
+    </li>
   );
 }
 
@@ -151,11 +200,20 @@ export function ProjectsContent(props: { items: RenderedProject[] }) {
   return (
     <>
       <Show when={main().length}>
-        <ProjectGallery items={main()} />
+        <ul
+          role="list"
+          style={{ "--stack-count": main().length }}
+          class="view-timeline-stack grid stack:auto-rows-fr gap-6 stack:[view-timeline-inset:var(--stack-top)_0px] max-sm:gap-4">
+          <For each={main()}>{(project, index) => <FeatureCard project={project} index={index()} />}</For>
+        </ul>
       </Show>
       <Show when={side().length}>
         <GroupDisclosure label="사이드 프로젝트" count={side().length} class="mt-12 max-sm:mt-10">
-          <ProjectGallery items={side()} />
+          <ul
+            role="list"
+            class="grid grid-cols-3 gap-x-6 gap-y-10 max-sm:grid-cols-1 max-sm:gap-y-8 max-lg:grid-cols-2">
+            <For each={side()}>{(project) => <ProjectCard project={project} />}</For>
+          </ul>
         </GroupDisclosure>
       </Show>
     </>

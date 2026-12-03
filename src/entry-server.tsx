@@ -15,6 +15,13 @@ export default createHandler(
             <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
             <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous" />
             <link
+              rel="preload"
+              href="/fonts/moneygraphy/Moneygraphy-Rounded-1.1.woff2"
+              as="font"
+              type="font/woff2"
+              crossorigin="anonymous"
+            />
+            <link
               rel="stylesheet"
               href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
               crossorigin="anonymous"
