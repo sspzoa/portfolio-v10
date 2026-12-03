@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { EntryDescription, EntryIcon, EntrySubtitle, Period } from "~/components/entry";
+import { isOngoing } from "~/lib/format-date";
 import type { RenderedHtml } from "~/lib/portfolio/types";
 
 interface TimelineItem {
@@ -10,21 +11,28 @@ interface TimelineItem {
   logo: string | null;
 }
 
-const spineClass = [
-  "before:absolute before:top-6 before:bottom-0 before:left-[calc(1.5rem-1px)] before:w-0.5 before:rounded-full",
-  "before:bg-line before:content-empty max-sm:before:top-5 max-sm:before:left-[calc(1.25rem-1px)] print:before:hidden",
-  "after:absolute after:top-6 after:bottom-0 after:left-[calc(1.5rem-1px)] after:hidden after:w-0.5 after:origin-top",
-  "after:rounded-full after:bg-accent after:content-empty max-sm:after:top-5 max-sm:after:left-[calc(1.25rem-1px)]",
-  "story:after:block story:after:animate-spine",
+const connectorClass = [
+  "before:absolute before:top-12 before:-bottom-20 before:left-[calc(1.5rem-1px)] before:-z-1 before:w-0.5",
+  "before:bg-line before:content-empty max-sm:before:top-10 max-sm:before:-bottom-17 max-sm:before:left-[calc(1.25rem-1px)]",
+  "last:before:hidden print:before:hidden",
+  "after:absolute after:top-12 after:-bottom-14 after:left-[calc(1.5rem-1px)] after:-z-1 after:hidden after:w-0.5",
+  "after:origin-bottom after:bg-accent after:content-empty max-sm:after:top-10 max-sm:after:-bottom-12",
+  "max-sm:after:left-[calc(1.25rem-1px)] story:after:block story:after:animate-spine last:after:hidden",
 ].join(" ");
 
 export function TimelineEntries<T extends TimelineItem>(props: { items: T[]; label: (item: T) => string }) {
   return (
-    <ul role="list" class={`view-timeline-spine relative flex flex-col gap-14 max-sm:gap-12 ${spineClass}`}>
+    <ul role="list" class="flex flex-col gap-14 max-sm:gap-12">
       <For each={props.items}>
         {(item) => (
-          <li class="break-anywhere reveal relative z-1 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 max-sm:grid-cols-[2.5rem_minmax(0,1fr)] max-sm:gap-x-4 print:break-inside-avoid">
-            <EntryIcon src={item.logo} label={item.organization || props.label(item)} variant="timeline" />
+          <li
+            class={`break-anywhere reveal relative z-1 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 max-sm:grid-cols-[2.5rem_minmax(0,1fr)] max-sm:gap-x-4 print:break-inside-avoid ${connectorClass}`}>
+            <EntryIcon
+              src={item.logo}
+              label={item.organization || props.label(item)}
+              variant="timeline"
+              current={isOngoing(item.startDate, item.endDate)}
+            />
             <div class="min-w-0">
               <div class="flex items-baseline justify-between gap-x-6 gap-y-1 max-sm:flex-col">
                 <div class="flex min-w-0 flex-col gap-0.5">

@@ -163,7 +163,7 @@ export default defineConfig({
         reveal: scrollDriven("view(block 0px)", "entry 0px entry 13rem"),
         "reveal-card": scrollDriven("view(block 0px)", "entry 0px entry 18rem"),
         statement: scrollDriven("view(block 0px)", "cover 4% cover 34%"),
-        spine: scrollDriven("--spine", "cover 50vh cover calc(100% - 50vh)"),
+        spine: scrollDriven("view(block 0px)", "entry-crossing calc(100% + 4rem) entry-crossing calc(175% + 4rem)"),
         "hero-recede": scrollDriven("--hero", "exit-crossing 0% exit-crossing 14%"),
         "hero-drift": scrollDriven("--hero", "exit-crossing 0% exit-crossing 14%"),
         "hero-cue": scrollDriven("--hero", "exit-crossing 0% exit-crossing 3%"),
