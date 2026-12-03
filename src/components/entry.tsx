@@ -5,9 +5,14 @@ import type { RenderedHtml } from "~/lib/portfolio/types";
 
 const iconVariants = {
   entry: {
-    tile: "size-10 shrink-0 self-center rounded-tile p-1",
+    tile: "size-10 shrink-0 rounded-tile p-1",
     image: "size-full rounded-[calc(var(--radius-tile)-0.25rem)] object-contain",
     size: 30,
+  },
+  timeline: {
+    tile: "size-12 shrink-0 rounded-[0.875rem] p-1.5 max-sm:size-10 max-sm:rounded-tile max-sm:p-1",
+    image: "size-full rounded-[0.5rem] object-contain max-sm:rounded-[calc(var(--radius-tile)-0.25rem)]",
+    size: 36,
   },
   skill: {
     tile: "size-6 shrink-0 rounded-[0.375rem] p-0.5",
@@ -16,9 +21,9 @@ const iconVariants = {
   },
 };
 
-export function EntryList<T>(props: { items: T[]; spacing: "ruled" | "wide"; children: (item: T) => JSX.Element }) {
+export function EntryList<T>(props: { items: T[]; children: (item: T) => JSX.Element }) {
   return (
-    <ul role="list" class={props.spacing === "wide" ? "flex flex-col gap-12 max-sm:gap-10" : "flex flex-col"}>
+    <ul role="list" class="flex flex-col">
       <For each={props.items}>{(item) => props.children(item)}</For>
     </ul>
   );
@@ -62,37 +67,11 @@ export function EntrySubtitle(props: { value: string | null }) {
   );
 }
 
-export function EntryHeading(props: { title: string; subtitle: string | null }) {
-  return (
-    <div class="flex min-w-0 flex-col gap-0.5">
-      <h3 class="entry-title">{props.title}</h3>
-      <EntrySubtitle value={props.subtitle} />
-    </div>
-  );
-}
-
-export function IconEntry(props: {
-  icon: string | null;
-  title: string;
-  subtitle: string | null;
-  period: JSX.Element;
-  children: JSX.Element;
-}) {
-  return (
-    <li class="break-anywhere reveal grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 max-sm:grid-cols-[2.5rem_minmax(0,1fr)] max-sm:gap-x-3 print:break-inside-avoid">
-      <EntryIcon src={props.icon} label={props.title} />
-      <EntryHeading title={props.title} subtitle={props.subtitle} />
-      <div class="max-sm:col-start-2">{props.period}</div>
-      <div class="col-[2/-1] max-sm:col-span-full">{props.children}</div>
-    </li>
-  );
-}
-
 export function EntryDescription(props: { html: RenderedHtml | null }) {
   return (
     <Show when={props.html}>
       {(html) => (
-        <div class="mt-3">
+        <div class="mt-4">
           <RichText>{html()}</RichText>
         </div>
       )}
@@ -103,7 +82,7 @@ export function EntryDescription(props: { html: RenderedHtml | null }) {
 export function DateLabel(props: { value: string | null; current?: boolean }) {
   return (
     <Show when={props.value}>
-      <p class="flex items-baseline gap-2 whitespace-nowrap text-caption text-muted tabular-nums leading-[calc(var(--text-body)*var(--leading-body))]">
+      <p class="meta-label flex items-baseline gap-2 whitespace-nowrap leading-[calc(var(--text-body)*var(--leading-body))]">
         <Show when={props.current}>
           <span aria-hidden="true" class="size-1.5 shrink-0 self-center rounded-full bg-accent" />
         </Show>

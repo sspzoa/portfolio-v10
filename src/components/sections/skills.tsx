@@ -15,26 +15,28 @@ export function SkillsContent(props: { items: Skill[] }) {
     }));
   });
   return (
-    <For each={groups()}>
-      {(group) => (
-        <div class="reveal grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-x-6 border-line border-t py-4 first:border-t-0 first:pt-0 last:pb-0 max-sm:grid-cols-1 max-sm:gap-y-2">
-          <h3 class="text-caption text-muted leading-[calc(var(--text-body)*var(--leading-body))]">{group.name}</h3>
-          <ul role="list" class="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <For each={group.skills}>
-              {(skill) => (
-                <li class="flex items-center gap-1.5">
-                  <Show when={skill.isMain} fallback={<span class="text-secondary">{skill.name}</span>}>
-                    <Show when={skill.icon}>
-                      {(icon) => <EntryIcon src={icon()} label={skill.name} variant="skill" />}
+    <div class="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+      <For each={groups()}>
+        {(group) => (
+          <div class="reveal-card rounded-card bg-surface p-6 max-sm:p-5 print:break-inside-avoid sm:even:story:[animation-range:entry_3rem_entry_21rem]">
+            <h3 class="font-normal font-pixel text-heading text-ink">{group.name}</h3>
+            <ul role="list" class="mt-4 flex flex-wrap gap-2">
+              <For each={group.skills}>
+                {(skill) => (
+                  <li class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-canvas px-3 text-caption">
+                    <Show when={skill.isMain} fallback={<span class="text-secondary">{skill.name}</span>}>
+                      <Show when={skill.icon}>
+                        {(icon) => <EntryIcon src={icon()} label={skill.name} variant="skill" />}
+                      </Show>
+                      <strong class="font-semibold">{skill.name}</strong>
                     </Show>
-                    <strong class="font-semibold">{skill.name}</strong>
-                  </Show>
-                </li>
-              )}
-            </For>
-          </ul>
-        </div>
-      )}
-    </For>
+                  </li>
+                )}
+              </For>
+            </ul>
+          </div>
+        )}
+      </For>
+    </div>
   );
 }
