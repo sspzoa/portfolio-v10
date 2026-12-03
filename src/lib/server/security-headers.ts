@@ -14,7 +14,7 @@ export function contentSecurityPolicy(nonce: string) {
     `script-src 'nonce-${nonce}' 'strict-dynamic'`,
     "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net",
     "img-src 'self' data: https:",
-    "font-src 'self' cdn.jsdelivr.net",
+    "font-src 'self' cdn.jsdelivr.net https://static.toss.im",
     "connect-src 'self'",
     "object-src 'none'",
     "frame-src 'none'",
