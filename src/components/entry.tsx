@@ -29,7 +29,12 @@ export function EntryList<T>(props: { items: T[]; children: (item: T) => JSX.Ele
   );
 }
 
-export function EntryIcon(props: { src: string | null; label: string; variant?: keyof typeof iconVariants }) {
+export function EntryIcon(props: {
+  src: string | null;
+  label: string;
+  variant?: keyof typeof iconVariants;
+  class?: string;
+}) {
   const variant = () => iconVariants[props.variant ?? "entry"];
   return (
     <Show
@@ -37,12 +42,12 @@ export function EntryIcon(props: { src: string | null; label: string; variant?: 
       fallback={
         <div
           aria-hidden="true"
-          class={`grid select-none place-items-center bg-surface font-semibold text-caption text-muted ${variant().tile}`}>
+          class={`grid select-none place-items-center bg-surface font-semibold text-caption text-muted ${variant().tile} ${props.class ?? ""}`}>
           {Array.from(props.label)[0]}
         </div>
       }>
       {(src) => (
-        <div class={`border border-tile-line bg-tile ${variant().tile}`}>
+        <div class={`border border-tile-line bg-tile ${variant().tile} ${props.class ?? ""}`}>
           <img
             src={src()}
             alt=""
