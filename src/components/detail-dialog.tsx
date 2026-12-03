@@ -5,8 +5,24 @@ function supportsCommands() {
   return "commandForElement" in HTMLButtonElement.prototype;
 }
 
+let shieldTimer: ReturnType<typeof setTimeout> | undefined;
+
 export function showDialog(dialog: HTMLDialogElement) {
   if (!supportsCommands() && !dialog.open) dialog.showModal();
+}
+
+function shieldPage() {
+  const root = document.documentElement;
+  root.toggleAttribute("data-dialog-shield", true);
+  clearTimeout(shieldTimer);
+  shieldTimer = setTimeout(() => root.removeAttribute("data-dialog-shield"), 400);
+}
+
+function isBackdrop(event: MouseEvent) {
+  const dialog = event.currentTarget as HTMLDialogElement;
+  if (event.target !== dialog) return false;
+  const box = dialog.getBoundingClientRect();
+  return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
 }
 
 export function DetailDialog(props: {
@@ -17,17 +33,25 @@ export function DetailDialog(props: {
   ref: HTMLDialogElement | ((element: HTMLDialogElement) => void);
   children: JSX.Element;
 }) {
+  let pressedBackdrop = false;
   return (
     <dialog
       ref={props.ref}
       id={props.id}
       aria-labelledby={`${props.id}-title`}
-      closedby="any"
+      closedby="closerequest"
       onPointerDown={(event) => {
-        if (event.target !== event.currentTarget) return;
+        pressedBackdrop = isBackdrop(event);
+        if (pressedBackdrop) event.preventDefault();
+      }}
+      on:click={(event: MouseEvent & { currentTarget: HTMLDialogElement }) => {
+        const dismiss = pressedBackdrop && isBackdrop(event);
+        pressedBackdrop = false;
+        if (!dismiss) return;
         event.preventDefault();
         event.currentTarget.close();
       }}
+      onClose={shieldPage}
       class="m-auto max-h-[calc(100dvh-4rem)] w-[min(100%-2.5rem,46rem)] max-w-none overflow-y-auto overscroll-contain rounded-card border border-line bg-canvas text-ink max-sm:max-h-[calc(100dvh-2rem)] max-sm:w-[calc(100%-2rem)] [&::backdrop]:bg-black/60 motion-safe:[&[open]::backdrop]:animate-fade-in motion-safe:[&[open]]:animate-dialog-in">
       <div>
         <div class="sticky top-0 z-1 flex items-center gap-3 bg-canvas px-8 pt-8 pb-5 max-sm:px-5 max-sm:pt-5 max-sm:pb-4">
