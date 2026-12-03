@@ -14,9 +14,10 @@ export default createHandler(
             <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
             <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
             <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous" />
+            <link rel="preconnect" href="https://static.toss.im" crossorigin="anonymous" />
             <link
               rel="preload"
-              href="/fonts/moneygraphy/Moneygraphy-Rounded-1.1.woff2"
+              href="https://static.toss.im/assets/homepage/moneygraphy-font/font/Moneygraphy-Rounded-1.1.woff2"
               as="font"
               type="font/woff2"
               crossorigin="anonymous"

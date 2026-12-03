@@ -20,7 +20,7 @@ export default function App() {
                 <Link rel="canonical" href={url()} />
                 <Link
                   rel="preload"
-                  href="/fonts/moneygraphy/Moneygraphy-Pixel_1.1.woff2"
+                  href="https://static.toss.im/assets/homepage/moneygraphy-font/font/Moneygraphy-Pixel_1.1.woff2"
                   as="font"
                   type="font/woff2"
                   crossorigin="anonymous"
