@@ -69,7 +69,7 @@ function ProjectDialog(props: {
         )}
       </Show>
       <Show when={props.project.shortDescription || props.project.tags.length}>
-        <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-4 text-lead max-sm:text-copy">
           <Show when={props.project.shortDescription}>{(html) => <RichText>{html()}</RichText>}</Show>
           <ProjectTags tags={props.project.tags} />
         </div>
@@ -116,7 +116,7 @@ function ProjectSummary(props: { project: RenderedProject }) {
   return (
     <Show when={props.project.shortDescription}>
       {(html) => (
-        <div class="[&_a]:relative [&_a]:z-1">
+        <div class="[&_a]:relative [&_a]:z-1 [&_strong]:underline [&_strong]:decoration-2 [&_strong]:decoration-accent [&_strong]:underline-offset-4">
           <RichText>{html()}</RichText>
         </div>
       )}
@@ -131,9 +131,9 @@ function FeatureCard(props: { project: RenderedProject; index: number }) {
     <li
       style={{ "--stack-index": props.index }}
       class="reveal-card relative stack:sticky stack:top-[calc(var(--stack-top)+var(--stack-index)*var(--stack-peek))] focus-within:z-1 print:break-inside-avoid">
-      <article class="group relative grid h-full stack:origin-top stack:animate-stack-recede gap-5 rounded-card border border-line bg-surface p-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-10 lg:p-10">
+      <article class="group relative grid h-full stack:origin-top stack:animate-stack-recede gap-5 rounded-card border border-line bg-surface p-3 [transition:border-color_var(--duration-base)] hover:border-muted lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-10 lg:py-6 lg:pr-6 lg:pl-10">
         <ProjectCover project={props.project} class="bg-canvas lg:order-last" />
-        <div class="flex min-w-0 flex-col items-start gap-3 px-2 pb-2 lg:gap-4 lg:p-0">
+        <div class="flex min-w-0 flex-col items-start gap-3 px-3 pb-3 lg:gap-4 lg:p-0 lg:text-lead">
           <div class="flex items-center gap-3">
             <EntryIcon src={props.project.iconImage} label={props.project.name} />
             <p class="meta-label">{projectMetadata(props.project)}</p>
@@ -152,9 +152,9 @@ function FeatureCard(props: { project: RenderedProject; index: number }) {
           <ProjectSummary project={props.project} />
           <span
             aria-hidden="true"
-            class="mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-canvas px-4 font-semibold text-caption [transition:background-color_var(--duration-fast),color_var(--duration-fast)] group-hover:bg-ink group-hover:text-canvas print:hidden">
+            class="mt-1 inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 font-semibold text-canvas text-caption [transition:background-color_var(--duration-fast),color_var(--duration-fast)] group-focus-within:bg-accent group-focus-within:text-on-accent group-hover:bg-accent group-hover:text-on-accent print:hidden">
             자세히 보기
-            <span class="font-text">→</span>
+            <span class="font-text motion-safe:transition-transform motion-safe:group-hover:translate-x-1">→</span>
           </span>
         </div>
       </article>
@@ -167,9 +167,10 @@ function ProjectCard(props: { project: RenderedProject }) {
   let dialog!: HTMLDialogElement;
   const id = () => `project-${props.project.id}-dialog`;
   return (
-    <li class={`group reveal relative flex flex-col gap-3 print:break-inside-avoid ${columnStaggerClass}`}>
+    <li
+      class={`group reveal relative flex flex-col gap-3 rounded-card border border-line bg-surface p-3 pb-5 [transition:border-color_var(--duration-base)] hover:border-muted print:break-inside-avoid ${columnStaggerClass}`}>
       <ProjectCover project={props.project} class="bg-surface" />
-      <div class="flex items-center gap-3 px-1">
+      <div class="flex items-center gap-3 px-2">
         <EntryIcon src={props.project.iconImage} label={props.project.name} />
         <div class="flex min-w-0 flex-col gap-0.5">
           <h3 class="entry-title">
@@ -179,14 +180,14 @@ function ProjectCard(props: { project: RenderedProject }) {
               command="show-modal"
               onClick={() => showDialog(dialog)}
               aria-haspopup="dialog"
-              class={`after:rounded-[1.25rem] ${cardButtonClass}`}>
+              class={`after:rounded-card ${cardButtonClass}`}>
               {props.project.name}
             </button>
           </h3>
           <p class="meta-label">{projectMetadata(props.project)}</p>
         </div>
       </div>
-      <div class="px-1">
+      <div class="px-2 text-caption">
         <ProjectSummary project={props.project} />
       </div>
       <ProjectDialog project={props.project} id={id()} ref={dialog} />
@@ -209,9 +210,7 @@ export function ProjectsContent(props: { items: RenderedProject[] }) {
       </Show>
       <Show when={side().length}>
         <GroupDisclosure label="사이드 프로젝트" count={side().length} class="mt-12 max-sm:mt-10">
-          <ul
-            role="list"
-            class="grid grid-cols-3 gap-x-6 gap-y-10 max-sm:grid-cols-1 max-sm:gap-y-8 max-lg:grid-cols-2">
+          <ul role="list" class="grid grid-cols-3 gap-5 max-sm:grid-cols-1 max-sm:gap-4 max-lg:grid-cols-2">
             <For each={side()}>{(project) => <ProjectCard project={project} />}</For>
           </ul>
         </GroupDisclosure>

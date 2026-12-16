@@ -3,7 +3,7 @@
   --canvas: #ffffff;
   --ink: #000000;
   --secondary: #555555;
-  --muted: #707070;
+  --muted: #656565;
   --line: #e5e5e5;
   --surface: #f5f5f5;
   --tile: #ffffff;
@@ -13,8 +13,7 @@
   --on-accent: #000000;
   --selection: #ffefb3;
   --font-text: "Wanted Sans Variable", "Wanted Sans", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif;
-  --font-emoji: "Tossface";
-  --font-body: var(--font-text), var(--font-emoji);
+  --font-body: var(--font-text);
   --font-display: "Moneygraphy Rounded", var(--font-body);
   --font-pixel: "Moneygraphy Pixel", var(--font-body);
   --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -35,15 +34,15 @@
   --text-body: 1rem;
   --text-lead: 1.125rem;
   --text-heading: 1.25rem;
-  --text-title: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-title: clamp(1.625rem, 1rem + 2vw, 2.625rem);
   --text-statement: clamp(1.375rem, 1.05rem + 1.5vw, 2.125rem);
   --text-chapter: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);
-  --text-hero: clamp(5.5rem, min(27vw, 30svh), 18rem);
+  --text-hero: clamp(5rem, min(26vw, 29svh), 18rem);
   --tracking-body: -0.01em;
   --leading-body: 1.7;
   --radius-control: 0.25rem;
   --radius-tile: 0.625rem;
-  --radius-card: 1.75rem;
+  --radius-card: clamp(1.5rem, 3vw, 2rem);
   --radius-sheet: 2.5rem;
   --stack-top: 3.5rem;
   --stack-peek: 0.75rem;
@@ -66,8 +65,8 @@
     --ink: #ffffff;
     --secondary: #c8c8c8;
     --muted: #999999;
-    --line: #2b2b2b;
-    --surface: #161616;
+    --line: #333333;
+    --surface: #191919;
     --tile-line: #ffffff;
     --accent-text: #f5b300;
     --selection: #4d3a00;

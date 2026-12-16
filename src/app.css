@@ -1,7 +1,6 @@
 @import "@unocss/reset/tailwind-v4.css";
 
 @import "./tokens.css";
-@import "./tossface.css";
 
 @font-face {
   font-family: "Moneygraphy Rounded";
@@ -84,6 +83,15 @@ a:hover {
   outline: 2px solid var(--accent-text);
   outline-offset: 4px;
   border-radius: var(--radius-control);
+}
+
+@keyframes draw-underline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

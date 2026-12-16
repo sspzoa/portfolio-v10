@@ -4,9 +4,9 @@ import { safeUrl } from "~/lib/safe-url";
 
 function RecordEntry(props: { title: string; subtitle: string | null; period: string | null; url?: string | null }) {
   return (
-    <li class="break-anywhere reveal flex items-baseline justify-between gap-x-6 gap-y-1 border-line border-t py-5 first:border-t-0 first:pt-0 last:pb-0 max-sm:flex-col print:break-inside-avoid">
+    <li class="break-anywhere reveal flex items-baseline justify-between gap-x-6 gap-y-1 border-line border-t py-6 first:border-t-0 first:pt-0 last:pb-0 max-sm:flex-col print:break-inside-avoid">
       <div class="flex min-w-0 flex-col gap-0.5">
-        <h3 class="entry-title">
+        <h3 class="entry-title sm:text-lead">
           <Show when={safeUrl(props.url)} fallback={props.title}>
             {(url) => (
               <a

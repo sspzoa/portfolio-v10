@@ -15,15 +15,16 @@ export function SkillsContent(props: { items: Skill[] }) {
     }));
   });
   return (
-    <div class="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+    <div class="grid grid-cols-2 gap-4 max-sm:grid-cols-1 max-sm:gap-3">
       <For each={groups()}>
         {(group) => (
-          <div class="reveal-card rounded-card bg-surface p-6 max-sm:p-5 print:break-inside-avoid sm:even:story:[animation-range:entry_3rem_entry_21rem]">
+          <div class="reveal-card min-w-0 rounded-card border border-line bg-surface p-5 max-sm:p-4 print:break-inside-avoid sm:even:story:[animation-range:entry_3rem_entry_21rem]">
             <h3 class="font-normal font-pixel text-heading text-ink">{group.name}</h3>
-            <ul role="list" class="mt-4 flex flex-wrap gap-2">
+            <ul role="list" class="mt-3 flex flex-wrap items-center gap-1.5">
               <For each={group.skills}>
                 {(skill) => (
-                  <li class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-canvas px-3 text-caption">
+                  <li
+                    class={`inline-flex max-w-full items-center rounded-full text-caption [overflow-wrap:anywhere] ${skill.isMain ? "min-h-9 gap-1.5 border border-line bg-canvas px-3" : "min-h-8 px-1.5"}`}>
                     <Show when={skill.isMain} fallback={<span class="text-secondary">{skill.name}</span>}>
                       <Show when={skill.icon}>
                         {(icon) => <EntryIcon src={icon()} label={skill.name} variant="skill" />}

@@ -30,6 +30,7 @@ export function DetailDialog(props: {
   title: string;
   metadata: string | null;
   icon?: string | null;
+  fitPhotos?: boolean;
   ref: HTMLDialogElement | ((element: HTMLDialogElement) => void);
   children: JSX.Element;
 }) {
@@ -52,9 +53,10 @@ export function DetailDialog(props: {
         event.currentTarget.close();
       }}
       onClose={shieldPage}
+      classList={{ "[&[open]]:flex": props.fitPhotos, "flex-col": props.fitPhotos }}
       class="m-auto max-h-[calc(100dvh-4rem)] w-[min(100%-2.5rem,46rem)] max-w-none overflow-y-auto overscroll-contain rounded-card border border-line bg-canvas text-ink max-sm:max-h-[calc(100dvh-2rem)] max-sm:w-[calc(100%-2rem)] [&::backdrop]:bg-black/60 motion-safe:[&[open]::backdrop]:animate-fade-in motion-safe:[&[open]]:animate-dialog-in">
-      <div>
-        <div class="sticky top-0 z-1 flex items-center gap-3 bg-canvas px-8 pt-8 pb-5 max-sm:px-5 max-sm:pt-5 max-sm:pb-4">
+      <div class={props.fitPhotos ? "contents" : undefined}>
+        <div class="sticky top-0 z-1 flex shrink-0 items-center gap-3 border-line border-b bg-canvas px-8 py-5 max-sm:px-5 max-sm:py-4">
           <Show when={props.icon !== undefined}>
             <EntryIcon src={props.icon ?? null} label={props.title} />
           </Show>
@@ -74,13 +76,20 @@ export function DetailDialog(props: {
               if (!supportsCommands()) event.currentTarget.closest("dialog")?.close();
             }}
             aria-label="닫기"
-            class="-mr-2 grid size-10 shrink-0 cursor-pointer place-items-center self-start rounded-full text-secondary [transition:color_var(--duration-fast),background-color_var(--duration-fast)] hover:bg-surface hover:text-ink focus-visible:rounded-full">
+            class="pressable grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-surface text-ink hover:bg-ink hover:text-canvas focus-visible:rounded-full">
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" class="size-4">
               <path d="M3 3l10 10M13 3 3 13" stroke-width="1.5" stroke-linecap="round" />
             </svg>
           </button>
         </div>
-        <div class="flex flex-col gap-6 px-8 pb-8 max-sm:px-5 max-sm:pb-6">{props.children}</div>
+        <div
+          class={
+            props.fitPhotos
+              ? "flex min-h-0 flex-col gap-2 p-[clamp(0.5rem,2dvh,1rem)]"
+              : "flex flex-col gap-6 px-8 pt-6 pb-8 max-sm:p-5"
+          }>
+          {props.children}
+        </div>
       </div>
     </dialog>
   );

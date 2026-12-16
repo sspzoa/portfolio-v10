@@ -24,7 +24,12 @@ export function renderPortfolio(data: PortfolioData): RenderedPortfolioData {
     experiences: renderDescriptions(data.experiences),
     education: renderDescriptions(data.education),
     projects: mapSection(renderDescriptions(data.projects), (items) =>
-      items.map((item) => ({ ...item, shortDescription: renderOptional(item.shortDescription) })),
+      items.map((item) => ({
+        ...item,
+        shortDescription: item.shortDescription
+          ? renderMarkdown(item.shortDescription, { highlightMetrics: !item.isSideProject })
+          : null,
+      })),
     ),
   };
 }

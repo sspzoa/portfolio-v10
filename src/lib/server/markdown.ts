@@ -25,6 +25,15 @@ markdown.renderer.rules.image = (tokens, index, options, env, renderer) =>
 markdown.renderer.rules.heading_open = () => "<p>";
 markdown.renderer.rules.heading_close = () => "</p>\n";
 
-export function renderMarkdown(content: string): RenderedHtml {
-  return markdown.render(content.replace(/^([\t ]*)•[\t ]+/gm, "$1- ")) as RenderedHtml;
+markdown.renderer.rules.text = (tokens, index, _options, env) => {
+  const text = markdown.utils.escapeHtml(tokens[index].content);
+  if (!env?.highlightMetrics) return text;
+  return text.replace(
+    /(?<![\d.,])\d+(?:,\d{3})*(?:\.\d+)?[억만천]?여? *(?:등록 계정|페이지뷰|건|명|회|%)/g,
+    "<strong>$&</strong>",
+  );
+};
+
+export function renderMarkdown(content: string, options = { highlightMetrics: false }): RenderedHtml {
+  return markdown.render(content.replace(/^([\t ]*)•[\t ]+/gm, "$1- "), options) as RenderedHtml;
 }

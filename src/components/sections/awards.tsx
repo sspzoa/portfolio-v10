@@ -7,34 +7,42 @@ function AwardEntry(props: { award: Award }) {
   let dialog!: HTMLDialogElement;
   const id = () => `award-${props.award.id}-dialog`;
   return (
-    <li class="break-anywhere reveal border-line border-t py-5 first:border-t-0 first:pt-0 last:pb-0 print:break-inside-avoid">
+    <li class="break-anywhere reveal border-line border-t py-6 first:border-t-0 first:pt-0 last:pb-0 print:break-inside-avoid">
       <div class="flex items-baseline justify-between gap-x-6 gap-y-1 max-sm:flex-col">
         <div class="flex min-w-0 flex-col gap-0.5">
-          <h3 class="entry-title">
-            <Show when={props.award.photos.length} fallback={props.award.name}>
-              <button
-                type="button"
-                commandfor={id()}
-                command="show-modal"
-                onClick={() => showDialog(dialog)}
-                aria-haspopup="dialog"
-                class="group cursor-pointer text-left text-ink underline decoration-2 decoration-transparent underline-offset-[5px] [-webkit-tap-highlight-color:transparent] [transition:text-decoration-color_var(--duration-fast)] hover:decoration-accent">
-                {props.award.name}
-                {"\u00a0"}
-                <span
-                  aria-hidden="true"
-                  class="inline-block font-text text-muted [transition:transform_var(--duration-fast),color_var(--duration-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5">
-                  ↗
-                </span>
-              </button>
-            </Show>
-          </h3>
+          <h3 class="entry-title sm:text-lead">{props.award.name}</h3>
           <EntrySubtitle value={props.award.tier} />
         </div>
-        <DateLabel value={props.award.date} />
+        <div class="flex shrink-0 items-center gap-3">
+          <Show when={props.award.photos.length}>
+            <button
+              type="button"
+              commandfor={id()}
+              command="show-modal"
+              onClick={() => showDialog(dialog)}
+              aria-haspopup="dialog"
+              aria-label={`${props.award.name} 수상 사진 ${props.award.photos.length}장 보기`}
+              class="pressable flex min-h-9 cursor-pointer items-center gap-1 rounded-full bg-surface px-3 text-caption text-secondary hover:bg-ink hover:text-canvas">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.25">
+                <rect x="1.5" y="2" width="13" height="12" rx="2.5" />
+                <circle cx="5.5" cy="6" r="1" />
+                <path d="m2 12 4-3 2 1.5L11 7l3.5 4" />
+              </svg>
+              {props.award.photos.length}장
+            </button>
+          </Show>
+          <DateLabel value={props.award.date} />
+        </div>
       </div>
       <Show when={props.award.photos.length}>
         <DetailDialog
+          fitPhotos
           ref={dialog}
           id={id()}
           title={props.award.name}
@@ -46,7 +54,7 @@ function AwardEntry(props: { award: Award }) {
                 alt={`${props.award.name} 수상 사진 ${index() + 1}`}
                 loading="lazy"
                 decoding="async"
-                class="h-auto w-full rounded-[1.25rem] border border-line bg-white object-contain"
+                class="h-auto min-h-0 w-full object-contain"
               />
             )}
           </For>

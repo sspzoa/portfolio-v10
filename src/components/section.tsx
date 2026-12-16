@@ -5,19 +5,21 @@ const layouts = {
   rail: {
     section: "lg:grid lg:grid-cols-rail lg:items-start lg:gap-x-16",
     heading: "lg:sticky lg:top-24 print:static!",
-    content: "max-lg:mt-10",
+    content: "max-lg:mt-8",
   },
   wide: { section: "", heading: "", content: "mt-10 lg:mt-14" },
 };
 
 export function Section<T>(props: {
   id: string;
+  englishTitle: string;
   title: string;
   result: SectionResult<T>;
   layout?: keyof typeof layouts;
   children: (data: NonNullable<T>) => JSX.Element;
 }) {
   const data = () => props.result.data;
+  const headingId = () => `${props.id}-title`;
   const hasContent = () => {
     const value = data();
     return props.result.error !== null || (value != null && (!Array.isArray(value) || value.length > 0));
@@ -25,15 +27,16 @@ export function Section<T>(props: {
   const layout = () => layouts[props.result.error === null ? (props.layout ?? "rail") : "rail"];
   return (
     <Show when={hasContent()}>
-      <section
-        aria-labelledby={`${props.id}-title`}
-        class={`py-24 [counter-increment:chapter] max-sm:py-16 print:py-8 ${layout().section}`}>
-        <div class={`print:break-inside-avoid print:break-after-avoid ${layout().heading}`}>
+      <section aria-labelledby={headingId()} class={`py-20 max-sm:py-12 print:py-8 ${layout().section}`}>
+        <div
+          class={`flex flex-col items-start gap-4 max-lg:gap-3 print:break-inside-avoid print:break-after-avoid ${layout().heading}`}>
           <span
             aria-hidden="true"
-            class="block w-fit rounded-full bg-accent px-2.5 font-pixel text-caption text-on-accent leading-6 before:content-[counter(chapter,decimal-leading-zero)]"
-          />
-          <h2 id={`${props.id}-title`} class="mt-4 story:animate-reveal font-display font-normal text-chapter">
+            lang="en"
+            class="grid h-8 place-items-center rounded-full bg-accent px-3.5 font-pixel text-on-accent max-sm:h-7 max-sm:text-caption">
+            {props.englishTitle}
+          </span>
+          <h2 id={headingId()} class="story:animate-reveal font-display font-normal text-chapter">
             {props.title}
           </h2>
         </div>

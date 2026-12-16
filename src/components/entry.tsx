@@ -67,7 +67,7 @@ export function EntryIcon(props: {
 export function EntrySubtitle(props: { value: string | null }) {
   return (
     <Show when={props.value}>
-      <p class="text-caption text-secondary">{props.value}</p>
+      <p class="mt-1 break-keep text-caption text-secondary [text-wrap:balance]">{props.value}</p>
     </Show>
   );
 }
@@ -89,7 +89,10 @@ export function DateLabel(props: { value: string | null; current?: boolean }) {
     <Show when={props.value}>
       <p class="meta-label flex items-baseline gap-2 whitespace-nowrap leading-[calc(var(--text-body)*var(--leading-body))]">
         <Show when={props.current}>
-          <span aria-hidden="true" class="size-1.5 shrink-0 self-center rounded-full bg-accent" />
+          <span
+            aria-hidden="true"
+            class="size-2 shrink-0 self-center rounded-full bg-accent [box-shadow:0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent)]"
+          />
         </Show>
         {props.value}
       </p>

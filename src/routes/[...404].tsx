@@ -5,10 +5,7 @@ import { profile } from "~/lib/profile";
 
 export default function NotFound() {
   return (
-    <StatusPage
-      emoji="🧭"
-      title="페이지를 찾을 수 없습니다."
-      description="주소가 변경되었거나 삭제된 페이지일 수 있습니다.">
+    <StatusPage title="페이지를 찾을 수 없습니다." description="주소가 변경되었거나 삭제된 페이지일 수 있습니다.">
       <HttpStatusCode code={404} />
       <Title>{`페이지를 찾을 수 없습니다 · ${profile.name}`}</Title>
       <Meta name="robots" content="noindex" />

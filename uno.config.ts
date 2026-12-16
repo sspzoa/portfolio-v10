@@ -7,9 +7,9 @@ function scrollDriven(timeline: string, range: string) {
 }
 
 const stackSizes = [
-  "(max-width: 29.99rem) and (min-height: 30rem)",
-  "(min-width: 30rem) and (max-width: 39.99rem) and (min-height: 42rem)",
-  "(min-width: 40rem) and (max-width: 63.99rem) and (min-height: 54rem)",
+  "(max-width: 29.99rem) and (min-height: 38rem)",
+  "(min-width: 30rem) and (max-width: 39.99rem) and (min-height: 44rem)",
+  "(min-width: 40rem) and (max-width: 63.99rem) and (min-height: 57rem)",
   "(min-width: 64rem) and (min-height: 38rem)",
 ].join(", ");
 
@@ -34,6 +34,8 @@ export default defineConfig({
     },
   ],
   shortcuts: {
+    pressable:
+      "motion-safe:active:[scale:0.96] motion-safe:[transition-property:scale,background-color,color] motion-safe:[transition-duration:var(--duration-fast)]",
     "page-column": "mx-auto w-full max-w-page px-6 max-sm:px-5",
     "button-primary": [
       "inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-semibold text-canvas no-underline",
@@ -74,7 +76,6 @@ export default defineConfig({
     fontFamily: {
       display: "var(--font-display)",
       pixel: "var(--font-pixel)",
-      emoji: "var(--font-emoji)",
       text: "var(--font-text)",
       mono: "var(--font-code)",
     },
@@ -107,7 +108,6 @@ export default defineConfig({
     animation: {
       keyframes: {
         rise: "{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}",
-        pop: "{0%{opacity:0;transform:scale(0.3)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:none}}",
         "cue-bounce": "{0%,100%{transform:none}50%{transform:translateY(5px)}}",
         "disclosure-in": "{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}",
         "dialog-in": "{from{opacity:0;transform:translateY(8px) scale(0.98)}to{opacity:1;transform:none}}",
@@ -117,9 +117,8 @@ export default defineConfig({
         "reveal-card": "{from{opacity:0;transform:translateY(3rem) scale(0.94)}to{opacity:1;transform:none}}",
         statement: "{from{opacity:0.12;transform:translateY(1.25rem)}to{opacity:1;transform:none}}",
         spine: "{from{transform:scaleY(0)}to{transform:scaleY(1)}}",
-        ring: "{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:none}}",
+        ring: "{0%{opacity:0;stroke-dashoffset:1}0.1%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}",
         "hero-recede": "{to{opacity:0;transform:translateY(-6svh) scale(0.86)}}",
-        "hero-drift": "{to{opacity:0;transform:translate(var(--drift-x),var(--drift-y)) scale(1.3)}}",
         "hero-cue": "{to{opacity:0}}",
         "hero-flood":
           "{0%{transform:none}25%{transform:scale(3.08)}50%{transform:scale(9.5)}75%{transform:scale(29.2)}100%{transform:scale(90)}}",
@@ -127,7 +126,6 @@ export default defineConfig({
       },
       durations: {
         rise: "var(--duration-slow)",
-        pop: "var(--duration-slow)",
         "cue-bounce": "1400ms",
         "disclosure-in": "var(--duration-base)",
         "dialog-in": "var(--duration-base)",
@@ -139,14 +137,12 @@ export default defineConfig({
         spine: "1ms",
         ring: "1ms",
         "hero-recede": "1ms",
-        "hero-drift": "1ms",
         "hero-cue": "1ms",
         "hero-flood": "1ms",
         "stack-recede": "1ms",
       },
       timingFns: {
         rise: "var(--ease-out)",
-        pop: "var(--ease-out)",
         "cue-bounce": "ease-in-out",
         "disclosure-in": "var(--ease-out)",
         "dialog-in": "var(--ease-out)",
@@ -159,7 +155,6 @@ export default defineConfig({
       counts: { "cue-bounce": 3 },
       properties: {
         rise: fillBoth,
-        pop: fillBoth,
         "disclosure-in": fillBoth,
         "dialog-in": fillBoth,
         "fade-in": fillBoth,
@@ -168,11 +163,10 @@ export default defineConfig({
         "reveal-card": scrollDriven("view(block 0px)", "entry 0px entry 18rem"),
         statement: scrollDriven("view(block 0px)", "cover 4% cover 34%"),
         spine: scrollDriven("view(block 0px 50%)", "entry-crossing 0% entry-crossing 100%"),
-        ring: scrollDriven("--ring", "entry-crossing 0% entry-crossing 100%"),
+        ring: scrollDriven("--ring", "entry-crossing 0% entry-crossing 333.333%"),
         "hero-recede": scrollDriven("--hero", "exit-crossing 0% exit-crossing 14%"),
-        "hero-drift": scrollDriven("--hero", "exit-crossing 0% exit-crossing 14%"),
         "hero-cue": scrollDriven("--hero", "exit-crossing 0% exit-crossing 3%"),
-        "hero-flood": scrollDriven("--hero", "exit-crossing 0% exit-crossing 20%"),
+        "hero-flood": scrollDriven("--hero", "exit-crossing 0% exit-crossing 19%"),
         "stack-recede": scrollDriven("--stack", stackRange),
       },
     },
