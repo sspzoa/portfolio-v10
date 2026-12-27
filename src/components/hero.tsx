@@ -56,7 +56,7 @@ export function Hero(props: { scenes: SceneView[] }) {
                   <a
                     href={`#${scene.slug}`}
                     data-on={active() === index() || undefined}
-                    onPointerEnter={(event) => event.pointerType === "mouse" && hover(index())}
+                    onPointerMove={(event) => event.pointerType === "mouse" && hover(index())}
                     onPointerLeave={(event) => event.pointerType === "mouse" && hover(null)}
                     onFocus={() => select(index())}
                     onBlur={() => select(null)}>
