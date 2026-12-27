@@ -17,7 +17,7 @@
 <h3 align="center">Tech Stack</h3>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,solidjs,elysia,notion,vite,bun,nodejs" alt="TypeScript, SolidJS, Elysia, Notion, Vite, Bun, Node.js" />
+  <img src="https://skillicons.dev/icons?i=ts,solidjs,css,notion,vite,bun,nodejs" alt="TypeScript, SolidJS, CSS, Notion, Vite, Bun, Node.js" />
 </p>
 
 <br />
@@ -25,7 +25,7 @@
 <h3 align="center">Fonts</h3>
 
 <p align="center">
-  Display type is <a href="https://toss.im/moneygraphy-font">Moneygraphy</a> (머니그라피) by Toss, © Viva Republica Inc. ((주)비바리퍼블리카), all rights reserved.<br />
-  The typeface is free to use but may not be modified or redistributed, so it is neither bundled in this repository nor covered by its license:<br />
-  the site loads the official files directly from Toss's own host, <code>static.toss.im</code>.
+  <a href="https://github.com/hyper-type/hahmlet">Hahmlet</a> © 2020 The Hahmlet Project Authors<br />
+  <a href="https://github.com/wanteddev/wanted-sans">Wanted Sans</a> © 2024 The Wanted Sans Project Authors<br />
+  Both are subsets distributed under the SIL Open Font License 1.1, included in <code>public/fonts</code>.
 </p>

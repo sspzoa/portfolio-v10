@@ -1,0 +1,68 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.table {
+  position: relative;
+  width: min(100%, 21rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+}
+
+.dish {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0c0c0d;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  translate: -50% -50%;
+  transform: rotate(var(--angle)) translateY(calc(min(100cqi, 21rem) * -0.34)) rotate(calc(var(--angle) * -1));
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    scale 0.35s var(--ease);
+
+  span {
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  &:hover,
+  &[data-on] {
+    background: #4d93e5;
+    scale: 1.08;
+  }
+
+  &:focus-visible {
+    border-radius: 50%;
+    outline-color: #ffffff;
+  }
+}
+
+.caption {
+  min-height: 3.3em;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.all {
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}

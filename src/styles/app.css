@@ -1,0 +1,158 @@
+@layer reset, base;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  img,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font: inherit;
+  }
+
+  fieldset {
+    min-width: 0;
+    border: 0;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#ffffff, #0c0c0d);
+    --ink: light-dark(#0c0c0d, #f5f5f6);
+    --ink-soft: light-dark(#55555c, #b9b9c0);
+    --ink-faint: light-dark(#73737b, #92929a);
+    --line: light-dark(#e1e1e4, #2c2c30);
+    --wash: light-dark(#f3f3f4, #19191c);
+    --voice: "Hahmlet Site", "Hahmlet", "Nanum Myeongjo", AppleMyungjo, serif;
+    --text:
+      "Wanted Sans Site", "Wanted Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    --gutter: max(clamp(1.25rem, 3.2vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
+    --content: 84rem;
+    --dusk: linear-gradient(170deg, #262b6c, #46548a 38%, #665c80 68%, #7d545d);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-group(*) {
+      animation-duration: 0.42s;
+      animation-timing-function: var(--ease);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media print {
+    :root {
+      color-scheme: light;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

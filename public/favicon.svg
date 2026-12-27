@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <circle cx="16" cy="16" r="14" fill="#f5b300"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><clipPath id="a"><rect width="28" height="28" rx="6"/></clipPath><g clip-path="url(#a)"><path fill="#2EA4AB" d="M0 0h4v28H0z"/><path fill="#6474A0" d="M4 0h4v28H4z"/><path fill="#E83C77" d="M8 0h4v28H8z"/><path fill="#0C0C0D" d="M12 0h4v28H12z"/><path fill="#E65A00" d="M16 0h4v28H16z"/><path fill="#415FE1" d="M20 0h4v28H20z"/><path fill="#8E6CEB" d="M24 0h4v28H24z"/></g></svg>

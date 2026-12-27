@@ -1,0 +1,132 @@
+.live {
+  min-height: 30rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.4rem 1.1rem 0.4rem 0.4rem;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.places {
+  display: flex;
+  gap: 0.15rem;
+
+  button {
+    min-height: 2.75rem;
+    padding-inline: 0.95rem;
+    border-radius: 0.7rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: rgb(255 255 255 / 0.16);
+    }
+
+    &[aria-pressed="true"] {
+      background: #ffffff;
+      color: #2c3175;
+    }
+  }
+}
+
+.meals {
+  display: grid;
+  grid-template-columns: repeat(var(--meals), minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.meal {
+  min-height: 25rem;
+  padding: 1.15rem 1.25rem 1.4rem;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.12);
+
+  h4 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+
+    span {
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+  }
+
+  h5 {
+    margin: 0.9rem 0 0.15rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  li {
+    padding-left: 0.85em;
+    line-height: 1.6;
+    text-indent: -0.85em;
+    word-break: break-all;
+
+    &::before {
+      content: "- ";
+    }
+  }
+}
+
+.note {
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+}
+
+.still {
+  overflow: hidden;
+  border-radius: 1rem;
+
+  &[data-device="phone"] {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .meals {
+    grid-auto-columns: min(17rem, 78vw);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .meal {
+    scroll-snap-align: start;
+  }
+
+  .still {
+    &[data-device="desktop"] {
+      display: none;
+    }
+
+    &[data-device="phone"] {
+      display: block;
+      max-width: 20rem;
+    }
+  }
+}

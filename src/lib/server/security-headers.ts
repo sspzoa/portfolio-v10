@@ -12,9 +12,9 @@ export function contentSecurityPolicy(nonce: string) {
   return [
     "default-src 'self'",
     `script-src 'nonce-${nonce}' 'strict-dynamic'`,
-    "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net",
-    "img-src 'self' data: https:",
-    "font-src 'self' cdn.jsdelivr.net https://static.toss.im",
+    "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com",
+    "img-src 'self' data:",
+    "font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com",
     "connect-src 'self'",
     "object-src 'none'",
     "frame-src 'none'",

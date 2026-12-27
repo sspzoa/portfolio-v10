@@ -1,0 +1,34 @@
+{
+  "slug": "ebay-seller-challenge",
+  "projectName": "eBay Seller Challenge 2026",
+  "repos": [
+    {
+      "repo": "sspzoa/ebay-seller-challenge-2026",
+      "ref": "not recorded"
+    }
+  ],
+  "sourceKind": "captured-existing",
+  "fidelity": {
+    "level": "crop-of-existing-cover",
+    "comparedAgainst": [],
+    "knownDifferences": [
+      "Notion 프로젝트 커버(1600x900)의 데스크톱 화면 영역만 잘라 쓴다",
+      "화면 위쪽에 '데모 모드'라고 표시된 예시 데이터이며 실제 운영 현황이 아니다"
+    ],
+    "notVerified": ["원본 커밋과 캡처 시각은 기록이 없다"]
+  },
+  "limitations": ["원본 캡처가 없어 1배 해상도다. 원본 앱을 다시 캡처하면 이 파일을 교체한다"],
+  "screens": [
+    {
+      "file": "screens/existing-cover-crop.png",
+      "kind": "captured-existing",
+      "origin": "Notion 프로젝트 커버 crop (160,148)-(1116,852)",
+      "viewport": "956x704 crop of 1600x900 cover",
+      "capturedAt": "2026-12-27"
+    }
+  ],
+  "inputs": {
+    "logo.svg": "5502b11bba6fbc8f67bcfc201d90308a8b87ab96bf8b6b0080e962c8f291bd88",
+    "screens/existing-cover-crop.png": "95c474c651f2c25e3adec0c1918860ff71ca095886ac5e12fe4b619f26c1afb3"
+  }
+}

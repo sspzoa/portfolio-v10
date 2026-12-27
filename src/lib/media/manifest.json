@@ -1,0 +1,503 @@
+{
+  "captures": {
+    "assetify": [
+      {
+        "name": "repair-ticket",
+        "device": "desktop",
+        "caption": "직원이 수리 요청의 처리 상태와 담당자를 확인하는 티켓 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/assetify/repair-ticket-400.7f64dab7.avif 400w, /media/assetify/repair-ticket-800.0094294a.avif 800w, /media/assetify/repair-ticket-1600.568a1d05.avif 1600w, /media/assetify/repair-ticket-2400.3176a400.avif 2400w",
+        "fallback": "/media/assetify/repair-ticket-800.5462130f.webp"
+      }
+    ],
+    "bap-net": [
+      {
+        "name": "meal-dimigo",
+        "device": "desktop",
+        "caption": "디미고의 아침, 점심, 저녁 식단을 한 화면에 보여 주는 PC 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/bap-net/meal-dimigo-400.9cf91279.avif 400w, /media/bap-net/meal-dimigo-800.fecbbe71.avif 800w, /media/bap-net/meal-dimigo-1600.a19e9dbf.avif 1600w, /media/bap-net/meal-dimigo-2400.f2c67406.avif 2400w",
+        "fallback": "/media/bap-net/meal-dimigo-800.65840ff6.webp"
+      },
+      {
+        "name": "mobile-meal-dimigo",
+        "device": "phone",
+        "caption": "휴대폰에서 본 디미고 저녁 식단",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/bap-net/mobile-meal-dimigo-240.1329952e.avif 240w, /media/bap-net/mobile-meal-dimigo-390.0470befa.avif 390w, /media/bap-net/mobile-meal-dimigo-780.5e4f1584.avif 780w",
+        "fallback": "/media/bap-net/mobile-meal-dimigo-390.85b25309.webp"
+      }
+    ],
+    "bapsang": [
+      {
+        "name": "result",
+        "device": "phone",
+        "caption": "밥상 사진에서 찾은 음식 이름과 시계 방향 위치 목록",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/bapsang/result-240.8fdebadf.avif 240w, /media/bapsang/result-390.5fee2eec.avif 390w, /media/bapsang/result-780.343e17b4.avif 780w",
+        "fallback": "/media/bapsang/result-390.768e6c91.webp"
+      },
+      {
+        "name": "hardware",
+        "device": "image",
+        "caption": "초기에 구상한 안경과 숟가락 장치의 제품 렌더",
+        "width": 800,
+        "height": 850,
+        "avif": "/media/bapsang/hardware-400.a8429c75.avif 400w, /media/bapsang/hardware-800.f8707737.avif 800w",
+        "fallback": "/media/bapsang/hardware-400.cc4f43df.webp"
+      }
+    ],
+    "dalbit-yaksok": [
+      {
+        "name": "playground-optional-args",
+        "device": "desktop",
+        "caption": "달빛약속 실행기에서 선택 인자가 있는 약속을 호출한 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/dalbit-yaksok/playground-optional-args-400.3d7b5b1a.avif 400w, /media/dalbit-yaksok/playground-optional-args-800.e9614fb2.avif 800w, /media/dalbit-yaksok/playground-optional-args-1600.2e276404.avif 1600w, /media/dalbit-yaksok/playground-optional-args-2400.548490cb.avif 2400w",
+        "fallback": "/media/dalbit-yaksok/playground-optional-args-800.bfbbbf16.webp"
+      }
+    ],
+    "daom": [
+      {
+        "name": "home",
+        "device": "phone",
+        "caption": "기부 캠페인 카드를 옆으로 넘겨 보는 홈 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/daom/home-240.282c0634.avif 240w, /media/daom/home-390.2a737f9a.avif 390w, /media/daom/home-780.052beed8.avif 780w",
+        "fallback": "/media/daom/home-390.87869f07.webp"
+      },
+      {
+        "name": "login",
+        "device": "phone",
+        "caption": "Google 계정으로 들어가는 로그인 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/daom/login-240.15fe0065.avif 240w, /media/daom/login-390.3bd6605f.avif 390w, /media/daom/login-780.c685c65a.avif 780w",
+        "fallback": "/media/daom/login-390.49cf05ce.webp"
+      },
+      {
+        "name": "profile",
+        "device": "phone",
+        "caption": "로그인한 사용자의 프로필 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/daom/profile-240.f3a0373b.avif 240w, /media/daom/profile-390.0ebb3bcc.avif 390w, /media/daom/profile-780.efaac69a.avif 780w",
+        "fallback": "/media/daom/profile-390.caf8bea9.webp"
+      }
+    ],
+    "deening": [
+      {
+        "name": "app-search",
+        "device": "phone",
+        "caption": "해물 짬뽕 레시피를 검색한 결과 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/deening/app-search-240.fd86a23c.avif 240w, /media/deening/app-search-390.cfb53e6a.avif 390w, /media/deening/app-search-780.7c2738b2.avif 780w",
+        "fallback": "/media/deening/app-search-390.88fc7a09.webp"
+      },
+      {
+        "name": "app-recipe",
+        "device": "phone",
+        "caption": "완성 이미지와 영양 정보, 재료를 보여 주는 레시피 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/deening/app-recipe-240.ac2db3bb.avif 240w, /media/deening/app-recipe-390.759665c8.avif 390w, /media/deening/app-recipe-780.040377a2.avif 780w",
+        "fallback": "/media/deening/app-recipe-390.5b1f0c14.webp"
+      },
+      {
+        "name": "app-chat",
+        "device": "phone",
+        "caption": "요리 비서 디닝에게 레시피를 묻는 채팅 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/deening/app-chat-240.7e511ca4.avif 240w, /media/deening/app-chat-390.b8956c7f.avif 390w, /media/deening/app-chat-780.712d0551.avif 780w",
+        "fallback": "/media/deening/app-chat-390.07998af9.webp"
+      }
+    ],
+    "dimigoin-lite": [
+      {
+        "name": "status-laundry",
+        "device": "desktop",
+        "caption": "나의 신청 현황과 세탁기 예약 시간을 보여 주는 PC 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/dimigoin-lite/status-laundry-400.8d4811b3.avif 400w, /media/dimigoin-lite/status-laundry-800.274fdcae.avif 800w, /media/dimigoin-lite/status-laundry-1600.bcc2f533.avif 1600w, /media/dimigoin-lite/status-laundry-2400.85742089.avif 2400w",
+        "fallback": "/media/dimigoin-lite/status-laundry-800.7ccc0122.webp"
+      },
+      {
+        "name": "mobile-stay-seats",
+        "device": "phone",
+        "caption": "휴대폰에서 잔류 좌석을 고르는 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/dimigoin-lite/mobile-stay-seats-240.e65cb2cd.avif 240w, /media/dimigoin-lite/mobile-stay-seats-390.4fe65b40.avif 390w, /media/dimigoin-lite/mobile-stay-seats-780.531c640b.avif 780w",
+        "fallback": "/media/dimigoin-lite/mobile-stay-seats-390.f8caebf1.webp"
+      }
+    ],
+    "dimipay-v2": [
+      {
+        "name": "kiosk-2024-facesign-products",
+        "device": "tablet",
+        "caption": "얼굴을 인식한 학생이 담은 상품과 결제 금액을 확인하는 키오스크 화면",
+        "width": 2048,
+        "height": 2732,
+        "avif": "/media/dimipay-v2/kiosk-2024-facesign-products-240.8b883607.avif 240w, /media/dimipay-v2/kiosk-2024-facesign-products-560.01e8ef08.avif 560w, /media/dimipay-v2/kiosk-2024-facesign-products-1120.52773cf9.avif 1120w",
+        "fallback": "/media/dimipay-v2/kiosk-2024-facesign-products-560.e220d4db.webp"
+      },
+      {
+        "name": "app-2024-home",
+        "device": "phone",
+        "caption": "결제 QR과 카드를 보여 주는 앱 홈 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/dimipay-v2/app-2024-home-240.9d5427ce.avif 240w, /media/dimipay-v2/app-2024-home-390.7ad07e44.avif 390w, /media/dimipay-v2/app-2024-home-780.ba753ae6.avif 780w",
+        "fallback": "/media/dimipay-v2/app-2024-home-390.445d39b8.webp"
+      }
+    ],
+    "dpos": [
+      {
+        "name": "products",
+        "device": "desktop",
+        "caption": "축제 부스 메뉴를 관리하는 운영진 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/dpos/products-400.df823a9a.avif 400w, /media/dpos/products-800.7cdeb712.avif 800w, /media/dpos/products-1600.0b8d4043.avif 1600w, /media/dpos/products-2400.a62bb6f6.avif 2400w",
+        "fallback": "/media/dpos/products-800.633cbcba.webp"
+      },
+      {
+        "name": "mobile-order-menu",
+        "device": "phone",
+        "caption": "손님이 휴대폰으로 축제 주점 메뉴를 담는 주문 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/dpos/mobile-order-menu-240.1de0c1c8.avif 240w, /media/dpos/mobile-order-menu-390.b92c1cfd.avif 390w, /media/dpos/mobile-order-menu-780.8a8c8874.avif 780w",
+        "fallback": "/media/dpos/mobile-order-menu-390.54706323.webp"
+      }
+    ],
+    "ebay-seller-challenge": [
+      {
+        "name": "existing-cover-crop",
+        "device": "image",
+        "caption": "이달의 미션과 판매자별 스탬프 카드를 보여 주는 공개 화면",
+        "width": 956,
+        "height": 704,
+        "avif": "/media/ebay-seller-challenge/existing-cover-crop-400.0b2eb607.avif 400w, /media/ebay-seller-challenge/existing-cover-crop-800.e39860b5.avif 800w",
+        "fallback": "/media/ebay-seller-challenge/existing-cover-crop-400.5711630b.webp"
+      }
+    ],
+    "glud": [
+      {
+        "name": "app-report-form",
+        "device": "phone",
+        "caption": "질문에 답해 보도자료 초안을 요청하는 화면",
+        "width": 1170,
+        "height": 2436,
+        "avif": "/media/glud/app-report-form-240.7158bab4.avif 240w, /media/glud/app-report-form-390.495b9546.avif 390w, /media/glud/app-report-form-780.8c0e8c40.avif 780w",
+        "fallback": "/media/glud/app-report-form-390.f014eb2a.webp"
+      },
+      {
+        "name": "app-report-result",
+        "device": "phone",
+        "caption": "AI가 쓴 보도자료 초안을 읽어 주거나 복사하는 화면",
+        "width": 1170,
+        "height": 2436,
+        "avif": "/media/glud/app-report-result-240.a516a32e.avif 240w, /media/glud/app-report-result-390.a9426090.avif 390w, /media/glud/app-report-result-780.8f93575b.avif 780w",
+        "fallback": "/media/glud/app-report-result-390.dfd06554.webp"
+      },
+      {
+        "name": "app-my-posts",
+        "device": "phone",
+        "caption": "작성한 글을 종류별로 모아 둔 목록",
+        "width": 1170,
+        "height": 2436,
+        "avif": "/media/glud/app-my-posts-240.b54d0715.avif 240w, /media/glud/app-my-posts-390.fcd05505.avif 390w, /media/glud/app-my-posts-780.cf6176ab.avif 780w",
+        "fallback": "/media/glud/app-my-posts-390.22fbfd90.webp"
+      }
+    ],
+    "hc-landing": [
+      {
+        "name": "hero",
+        "device": "desktop",
+        "caption": "강사 소개와 카카오톡 상담 연결이 있는 첫 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/hc-landing/hero-400.c5cde5b8.avif 400w, /media/hc-landing/hero-800.67713afa.avif 800w, /media/hc-landing/hero-1600.866b80a6.avif 1600w, /media/hc-landing/hero-2400.5dfc2471.avif 2400w",
+        "fallback": "/media/hc-landing/hero-800.05957a7c.webp"
+      },
+      {
+        "name": "mobile-hero",
+        "device": "phone",
+        "caption": "휴대폰에서 강사 사진이 배경으로 깔린 첫 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/hc-landing/mobile-hero-240.964abb23.avif 240w, /media/hc-landing/mobile-hero-390.ebda08c6.avif 390w, /media/hc-landing/mobile-hero-780.0994dab9.avif 780w",
+        "fallback": "/media/hc-landing/mobile-hero-390.34812363.webp"
+      }
+    ],
+    "horang": [
+      {
+        "name": "ai-lab-chat",
+        "device": "desktop",
+        "caption": "AI 실험실에서 하랑이가 물의 순환을 그림과 글로 설명한 대화 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/horang/ai-lab-chat-400.e7de2c4d.avif 400w, /media/horang/ai-lab-chat-800.8b15cf79.avif 800w, /media/horang/ai-lab-chat-1600.fa83d44c.avif 1600w, /media/horang/ai-lab-chat-2400.db69c688.avif 2400w",
+        "fallback": "/media/horang/ai-lab-chat-800.f4fcc0eb.webp"
+      },
+      {
+        "name": "teacher-grading",
+        "device": "desktop",
+        "caption": "교사가 학생이 제출한 구구단 코드를 실행하며 채점하는 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/horang/teacher-grading-400.1acc9b73.avif 400w, /media/horang/teacher-grading-800.d681e826.avif 800w, /media/horang/teacher-grading-1600.0e8ad219.avif 1600w, /media/horang/teacher-grading-2400.4e92beb2.avif 2400w",
+        "fallback": "/media/horang/teacher-grading-800.9e9065ff.webp"
+      }
+    ],
+    "link-2024": [
+      {
+        "name": "hero",
+        "device": "desktop",
+        "caption": "Link Demo Day 2024 참가 신청으로 이어지는 첫 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/link-2024/hero-400.44efd1d4.avif 400w, /media/link-2024/hero-800.c04891d7.avif 800w, /media/link-2024/hero-1600.b388176a.avif 1600w, /media/link-2024/hero-2400.079d0111.avif 2400w",
+        "fallback": "/media/link-2024/hero-800.4312b7ba.webp"
+      },
+      {
+        "name": "mobile-hero",
+        "device": "phone",
+        "caption": "휴대폰에서 본 Link Demo Day 2024 첫 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/link-2024/mobile-hero-240.c67c68fa.avif 240w, /media/link-2024/mobile-hero-390.a1785123.avif 390w, /media/link-2024/mobile-hero-780.552f0b7b.avif 780w",
+        "fallback": "/media/link-2024/mobile-hero-390.2a8ca00d.webp"
+      }
+    ],
+    "luna": [
+      {
+        "name": "home",
+        "device": "desktop",
+        "caption": "LUNA 소개 사이트의 첫 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/luna/home-400.6b13ab04.avif 400w, /media/luna/home-800.8c2a699b.avif 800w, /media/luna/home-1600.3f12fd09.avif 1600w, /media/luna/home-2400.3409d686.avif 2400w",
+        "fallback": "/media/luna/home-800.b7089b17.webp"
+      }
+    ],
+    "moabora": [
+      {
+        "name": "feed",
+        "device": "desktop",
+        "caption": "지원 가능 여부가 표시된 공고 목록",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/moabora/feed-400.1a8f33bb.avif 400w, /media/moabora/feed-800.03786532.avif 800w, /media/moabora/feed-1600.c3bd5692.avif 1600w, /media/moabora/feed-2400.1955fa8a.avif 2400w",
+        "fallback": "/media/moabora/feed-800.647ec194.webp"
+      }
+    ],
+    "nababa": [
+      {
+        "name": "existing-cover-full",
+        "device": "image",
+        "caption": "NABABA Figma 프로토타입의 대표 화면",
+        "width": 1920,
+        "height": 1080,
+        "avif": "/media/nababa/existing-cover-full-400.00e7ff9d.avif 400w, /media/nababa/existing-cover-full-800.73794ea1.avif 800w",
+        "fallback": "/media/nababa/existing-cover-full-400.3e4118aa.webp"
+      }
+    ],
+    "prism": [
+      {
+        "name": "client-news",
+        "device": "desktop",
+        "caption": "고객사 키워드로 수집한 기사를 검토하는 목록",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/prism/client-news-400.ac617276.avif 400w, /media/prism/client-news-800.c45fb37b.avif 800w, /media/prism/client-news-1600.3baabc8d.avif 1600w, /media/prism/client-news-2400.713ca4b7.avif 2400w",
+        "fallback": "/media/prism/client-news-800.9cc3fdde.webp"
+      }
+    ],
+    "snnect": [
+      {
+        "name": "teams",
+        "device": "desktop",
+        "caption": "교내 동아리와 프로젝트 팀을 둘러보는 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/snnect/teams-400.b8caf050.avif 400w, /media/snnect/teams-800.dae75649.avif 800w, /media/snnect/teams-1600.cf350a7b.avif 1600w, /media/snnect/teams-2400.c450961d.avif 2400w",
+        "fallback": "/media/snnect/teams-800.aa69c8d2.webp"
+      }
+    ],
+    "solabinc": [
+      {
+        "name": "hero",
+        "device": "desktop",
+        "caption": "솔랩컴퍼니 홈페이지의 첫 화면",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/solabinc/hero-400.ff2d597e.avif 400w, /media/solabinc/hero-800.50c6a2dd.avif 800w, /media/solabinc/hero-1600.80ecae06.avif 1600w, /media/solabinc/hero-2400.c16e32f7.avif 2400w",
+        "fallback": "/media/solabinc/hero-800.f83f0831.webp"
+      },
+      {
+        "name": "mobile-hero",
+        "device": "phone",
+        "caption": "휴대폰에서 본 솔랩컴퍼니 첫 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/solabinc/mobile-hero-240.18756351.avif 240w, /media/solabinc/mobile-hero-390.14c9e428.avif 390w, /media/solabinc/mobile-hero-780.f44801e7.avif 780w",
+        "fallback": "/media/solabinc/mobile-hero-390.d8724f2c.webp"
+      }
+    ],
+    "tastebyyou": [
+      {
+        "name": "app-order-list",
+        "device": "phone",
+        "caption": "나라별 요리를 고르는 주문 화면",
+        "width": 1170,
+        "height": 2436,
+        "avif": "/media/tastebyyou/app-order-list-240.82056c8e.avif 240w, /media/tastebyyou/app-order-list-390.11cda9e4.avif 390w, /media/tastebyyou/app-order-list-780.3562be0f.avif 780w",
+        "fallback": "/media/tastebyyou/app-order-list-390.c6ba09c4.webp"
+      },
+      {
+        "name": "app-steak-customize",
+        "device": "phone",
+        "caption": "스테이크의 굽기와 곁들임을 고르는 화면",
+        "width": 1170,
+        "height": 2436,
+        "avif": "/media/tastebyyou/app-steak-customize-240.635dbdf1.avif 240w, /media/tastebyyou/app-steak-customize-390.c0e75805.avif 390w, /media/tastebyyou/app-steak-customize-780.72320c00.avif 780w",
+        "fallback": "/media/tastebyyou/app-steak-customize-390.420aa9fd.webp"
+      },
+      {
+        "name": "app-custom-recipe-blocks",
+        "device": "phone",
+        "caption": "재료와 조리 방식을 블록으로 쌓는 레시피 편집 화면",
+        "width": 1170,
+        "height": 2436,
+        "avif": "/media/tastebyyou/app-custom-recipe-blocks-240.a0fe4651.avif 240w, /media/tastebyyou/app-custom-recipe-blocks-390.9bd114d8.avif 390w, /media/tastebyyou/app-custom-recipe-blocks-780.203e517e.avif 780w",
+        "fallback": "/media/tastebyyou/app-custom-recipe-blocks-390.1938a23f.webp"
+      }
+    ],
+    "tnote": [
+      {
+        "name": "dashboard",
+        "device": "desktop",
+        "caption": "재시험과 과제 검사, 오늘 일정을 모아 둔 학원 대시보드",
+        "width": 2880,
+        "height": 1800,
+        "avif": "/media/tnote/dashboard-400.d77e302a.avif 400w, /media/tnote/dashboard-800.6efbaba1.avif 800w, /media/tnote/dashboard-1600.f516a5ea.avif 1600w, /media/tnote/dashboard-2400.770d954e.avif 2400w",
+        "fallback": "/media/tnote/dashboard-800.fbf45049.webp"
+      },
+      {
+        "name": "mobile-student-exams",
+        "device": "phone",
+        "caption": "학생이 휴대폰으로 백분위 추이와 시험 점수를 보는 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/tnote/mobile-student-exams-240.88e129ad.avif 240w, /media/tnote/mobile-student-exams-390.6824e185.avif 390w, /media/tnote/mobile-student-exams-780.acf465ba.avif 780w",
+        "fallback": "/media/tnote/mobile-student-exams-390.dfa0eb3e.webp"
+      }
+    ],
+    "wesee": [
+      {
+        "name": "expiration-date",
+        "device": "phone",
+        "caption": "소비기한이 가까운 순서로 정렬된 식품 목록",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/wesee/expiration-date-240.5b442920.avif 240w, /media/wesee/expiration-date-390.54e12406.avif 390w, /media/wesee/expiration-date-780.d95867ac.avif 780w",
+        "fallback": "/media/wesee/expiration-date-390.874d4cd2.webp"
+      },
+      {
+        "name": "home",
+        "device": "phone",
+        "caption": "소비기한이 가장 이른 품목을 보여 주는 홈 화면",
+        "width": 1170,
+        "height": 2532,
+        "avif": "/media/wesee/home-240.dd429054.avif 240w, /media/wesee/home-390.0b8d03e2.avif 390w, /media/wesee/home-780.c3b5f63b.avif 780w",
+        "fallback": "/media/wesee/home-390.4a82e14e.webp"
+      }
+    ]
+  },
+  "awards": {
+    "198cc9b7-2a9c-80cd-9971-fc2891c3730f": {
+      "width": 2176,
+      "height": 2948,
+      "avif": "/media/awards/198cc9b72a9c-360.00daf2e9.avif 360w, /media/awards/198cc9b72a9c-1080.6b1856f0.avif 1080w",
+      "fallback": "/media/awards/198cc9b72a9c-360.ff0ed97e.webp"
+    },
+    "136cc9b7-2a9c-805e-aeac-c22933fce0e1": {
+      "width": 2016,
+      "height": 2876,
+      "avif": "/media/awards/136cc9b72a9c-360.19e49568.avif 360w, /media/awards/136cc9b72a9c-1080.c32784ab.avif 1080w",
+      "fallback": "/media/awards/136cc9b72a9c-360.cf315a54.webp"
+    },
+    "131cc9b7-2a9c-805c-bc1a-fad93e21bc73": {
+      "width": 2128,
+      "height": 2856,
+      "avif": "/media/awards/131cc9b72a9c-360.c4471134.avif 360w, /media/awards/131cc9b72a9c-1080.9c09991b.avif 1080w",
+      "fallback": "/media/awards/131cc9b72a9c-360.4814848c.webp"
+    },
+    "12ccc9b7-2a9c-809a-9a2b-eb42fdeb67a6": {
+      "width": 2100,
+      "height": 2832,
+      "avif": "/media/awards/12ccc9b72a9c-360.5a67df3d.avif 360w, /media/awards/12ccc9b72a9c-1080.de14a766.avif 1080w",
+      "fallback": "/media/awards/12ccc9b72a9c-360.808b3983.webp"
+    },
+    "53f8c399-1424-4843-a462-e10d5829100d": {
+      "width": 4284,
+      "height": 5712,
+      "avif": "/media/awards/53f8c3991424-360.037e83e4.avif 360w, /media/awards/53f8c3991424-1080.e76c86d0.avif 1080w",
+      "fallback": "/media/awards/53f8c3991424-360.54a5dd56.webp"
+    },
+    "c6258df9-77db-4a32-9bf2-8b8d8b79992c": {
+      "width": 2124,
+      "height": 2920,
+      "avif": "/media/awards/c6258df977db-360.fc593ef8.avif 360w, /media/awards/c6258df977db-1080.dd52b88a.avif 1080w",
+      "fallback": "/media/awards/c6258df977db-360.ee4cc26d.webp"
+    },
+    "8973ed54-ae26-4417-8f6c-5e2f989c7a06": {
+      "width": 2092,
+      "height": 2744,
+      "avif": "/media/awards/8973ed54ae26-360.8f3c4a5b.avif 360w, /media/awards/8973ed54ae26-1080.4d3b09a2.avif 1080w",
+      "fallback": "/media/awards/8973ed54ae26-360.97856aec.webp"
+    },
+    "cfd15ddd-6a30-4c87-a4c1-0be5ea933693": {
+      "width": 2168,
+      "height": 2808,
+      "avif": "/media/awards/cfd15ddd6a30-360.7fc951ea.avif 360w, /media/awards/cfd15ddd6a30-1080.7242c03d.avif 1080w",
+      "fallback": "/media/awards/cfd15ddd6a30-360.09e8ea10.webp"
+    }
+  },
+  "social": {
+    "solabinc": "/media/solabinc/social.ac175c06.jpg",
+    "ebay-seller-challenge": "/media/ebay-seller-challenge/social.1a9e0bbb.jpg",
+    "prism": "/media/prism/social.4aab409c.jpg",
+    "dalbit-yaksok": "/media/dalbit-yaksok/social.78dc9581.jpg",
+    "wesee": "/media/wesee/social.feea89a0.jpg",
+    "moabora": "/media/moabora/social.0606ef0f.jpg",
+    "bap-net": "/media/bap-net/social.b242a038.jpg",
+    "hc-landing": "/media/hc-landing/social.ccc91a15.jpg",
+    "dpos": "/media/dpos/social.c9f58dad.jpg",
+    "horang": "/media/horang/social.adc22c15.jpg",
+    "tnote": "/media/tnote/social.d992b087.jpg",
+    "assetify": "/media/assetify/social.55657ed8.jpg",
+    "luna": "/media/luna/social.1c7adf4d.jpg",
+    "deening": "/media/deening/social.b5df0039.jpg",
+    "dimigoin-lite": "/media/dimigoin-lite/social.aeaa268f.jpg",
+    "link-2024": "/media/link-2024/social.ff6bc941.jpg",
+    "bapsang": "/media/bapsang/social.44ebaed2.jpg",
+    "nababa": "/media/nababa/social.8aa3eb22.jpg",
+    "daom": "/media/daom/social.21ac348e.jpg",
+    "glud": "/media/glud/social.acfdcbac.jpg",
+    "tastebyyou": "/media/tastebyyou/social.ae5b696c.jpg",
+    "snnect": "/media/snnect/social.7c92aa6a.jpg",
+    "dimipay-v2": "/media/dimipay-v2/social.a157ee1c.jpg"
+  }
+}

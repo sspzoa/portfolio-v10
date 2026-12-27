@@ -9,8 +9,8 @@
 최종 입력 파일 위치: tools/thumbnails/projects/[slug]/
 
 먼저 tools/thumbnails/README.md와 capture-guide.md를 읽고, 실제 포트폴리오의
-tokens.css, projects.tsx, detail-dialog.tsx 및 갤러리 화면을 확인한다.
-최종 v5 템플릿의 절제된 디자인을 유지하고 사이트의 노란색 포인트는 추가하지 않는다.
+첫 화면과 /work/[slug] 화면을 확인한다.
+최종 v5 템플릿의 절제된 디자인을 유지하고 장식용 색은 추가하지 않는다.
 
 라이브 화면이 있으면 실제 화면을 캡처한다. 없다면 활동 시점의 원본 코드를 실행한다.
 모양을 비슷하게 다시 구현하지 않는다. 외부 연동과 사용자 데이터만 익명 데모로 대체한다.

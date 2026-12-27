@@ -1,0 +1,43 @@
+.field {
+  --filled: 1;
+  min-height: 60svh;
+}
+
+@media print {
+  .field {
+    display: none;
+  }
+}
+
+.legend {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem max(var(--gutter), calc((100% - var(--content)) / 2));
+  background: var(--color);
+
+  p:last-child {
+    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+}
+
+.count {
+  min-width: 4.35em;
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.canvas {
+  max-width: none;
+  margin-inline: auto;
+  clip-path: inset(0 0 calc((1 - var(--filled)) * 100%) 0);
+}

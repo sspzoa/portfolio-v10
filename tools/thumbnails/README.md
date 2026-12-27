@@ -1,5 +1,7 @@
 # 포트폴리오 썸네일 제작
 
+`projects/`의 원본 캡처는 사이트가 직접 쓰는 화면이고, `render.py`가 만드는 커버는 Notion 페이지 커버와 `/work/[slug]`의 공유 이미지로 쓴다. 캡처를 추가하거나 바꾸면 `tools/media/captions.json`에 설명을 적고 `bun run media`를 실행한다.
+
 2026년 11월 3일 최종 반영한 v5 커버의 템플릿이다. 기존 커버를 다시 만들거나 같은 결의 새 프로젝트 커버를 만들 때 사용한다. 임시 작업 폴더나 Flutter 설치가 없어도 보관된 캡처로 다시 렌더링할 수 있다.
 
 ## 바로 실행
@@ -43,7 +45,8 @@ uv run --no-project --with pillow==13.0.0 python tools/thumbnails/render.py
 2. 기존 `source.json` 형식을 참고해 원본 저장소, 커밋, 캡처 화면과 데모 데이터의 범위를 기록한다.
 3. `presets.json`의 비슷한 프로젝트를 복사하고 `slug`, `title`, `screens`를 바꾼다.
 4. `--check` 후 해당 slug만 렌더링한다. 1600 × 900 원본과 332px 갤러리를 모두 확인한다.
-5. 최종 PNG를 Notion 프로젝트 페이지의 커버로 올리고, 로고는 페이지 아이콘으로 따로 넣는다. 포트폴리오 갤러리와 프로젝트 모달에서 확인한다.
+5. 최종 PNG를 Notion 프로젝트 페이지의 커버로 올리고, 로고는 페이지 아이콘으로 따로 넣는다.
+6. Notion의 `slug`를 폴더 이름과 같게 적고 `bun run media`를 실행한 뒤 `/work/<slug>`에서 확인한다.
 
 | 화면 유형 | 복사할 프리셋 | 조정할 값 |
 | --- | --- | --- |
@@ -62,11 +65,11 @@ uv run --no-project --with pillow==13.0.0 python tools/thumbnails/render.py
 - 16:9, 1600 × 900. 실제 서비스 화면이 중심이다.
 - `#F5F5F5` 또는 흰 바탕, `#E5E5E5` 얇은 경계, 절제된 그림자와 24px 모서리.
 - 상단에 작은 로고와 이름 한 줄. Wanted Sans 600, 기본 34px, 자간 -0.02em.
-- 사이트의 노란색 포인트를 커버 장식에 가져오지 않는다. 실제 서비스 화면이나 원본 자료의 색은 보존한다.
+- 커버에 장식용 색을 더하지 않는다. 실제 서비스 화면이나 원본 자료의 색은 보존한다.
 - 큰 제목 블록, 과한 그라데이션, 반복적인 로고 타일, 작은 부제와 기간 및 인원 표기를 추가하지 않는다.
 - 화면 밖에 새로 쓰는 문구에는 중간점을 쓰지 않는다. 원본 UI의 문구는 그대로 둔다.
 - 로고의 빈 캔버스는 도형 경계로 맞춘다. 배경은 임의로 추가하지 않는다. 밥.net 아이콘만 사용자가 선택한 원래 배경 버전을 쓴다.
 
 밥.net 커버도 `logoFile: "logo-background.svg"`를 지정해 페이지 아이콘과 같은 배경 버전을 사용한다. 기본 `logo.svg`는 투명 버전이므로 커버에 대신 사용하지 않는다.
 
-사이트의 디자인이 바뀌면 `src/tokens.css`, `src/components/sections/projects.tsx`, `src/components/detail-dialog.tsx`를 먼저 읽고 카드 크기와 잘리는 범위를 다시 확인한다.
+사이트에서 캡처가 잘리는 범위는 `src/components/hero.module.css`, `src/components/works.module.css`, `src/components/work/work-page.module.css`에서 정한다.

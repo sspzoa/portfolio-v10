@@ -1,0 +1,34 @@
+.text {
+  > * + * {
+    margin-top: 0.9em;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.05em;
+  }
+
+  ul {
+    list-style: "– ";
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li + li {
+    margin-top: 0.7em;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  code {
+    padding: 0.1em 0.3em;
+    border-radius: 0.25em;
+    background: var(--wash);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+}

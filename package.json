@@ -12,16 +12,18 @@
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "typecheck": "tsc --noEmit",
-    "check": "bun run lint && bun run typecheck && bun run build"
+    "check": "bun run lint && bun run typecheck && bun run build",
+    "snapshot": "node tools/content/snapshot.mjs",
+    "fonts": "node tools/fonts/build.mjs",
+    "media": "node tools/media/build.mjs",
+    "social": "node tools/social/build.mjs"
   },
   "dependencies": {
-    "@elysia/eden": "1.4.10",
     "@resvg/resvg-js": "2.6.2",
     "@solidjs/meta": "0.29.4",
     "@solidjs/router": "1.0.0",
     "@solidjs/start": "2.0.4",
     "@vercel/analytics": "2.0.1",
-    "elysia": "1.4.30",
     "markdown-it": "15.0.1",
     "satori": "0.33.4",
     "solid-js": "1.9.15",
@@ -30,10 +32,10 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.12",
     "@types/node": "24.13.3",
-    "@unocss/reset": "66.10.1",
     "nitro": "3.0.260903-beta",
+    "sharp": "0.35.6",
+    "subset-font": "2.10.0",
     "typescript": "7.0.2",
-    "unocss": "66.10.1",
     "vite": "8.2.2"
   },
   "packageManager": "bun@1.3.14",

@@ -1,14 +1,22 @@
 import "server-only";
 import MarkdownIt from "markdown-it";
-import type { RenderedHtml } from "~/lib/portfolio/types";
-import { safeUrl } from "~/lib/safe-url";
+import type { RenderedHtml } from "~/lib/views";
 
 const linkProtocols = ["https:", "http:", "mailto:"];
+
+function allowedHref(value: string): string | null {
+  try {
+    const url = new URL(value.trim());
+    return linkProtocols.includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
 
 const markdown = new MarkdownIt("commonmark", { html: false });
 markdown.validateLink = () => true;
 markdown.renderer.rules.link_open = (tokens, index) => {
-  const href = safeUrl(String(tokens[index].attrGet("href") ?? ""), linkProtocols);
+  const href = allowedHref(String(tokens[index].attrGet("href") ?? ""));
   let depth = 1;
   for (let end = index + 1; end < tokens.length; end++) {
     if (tokens[end].type === "link_open") depth++;
@@ -25,15 +33,6 @@ markdown.renderer.rules.image = (tokens, index, options, env, renderer) =>
 markdown.renderer.rules.heading_open = () => "<p>";
 markdown.renderer.rules.heading_close = () => "</p>\n";
 
-markdown.renderer.rules.text = (tokens, index, _options, env) => {
-  const text = markdown.utils.escapeHtml(tokens[index].content);
-  if (!env?.highlightMetrics) return text;
-  return text.replace(
-    /(?<![\d.,])\d+(?:,\d{3})*(?:\.\d+)?[억만천]?여? *(?:등록 계정|페이지뷰|건|명|회|%)/g,
-    "<strong>$&</strong>",
-  );
-};
-
-export function renderMarkdown(content: string, options = { highlightMetrics: false }): RenderedHtml {
-  return markdown.render(content.replace(/^([\t ]*)•[\t ]+/gm, "$1- "), options) as RenderedHtml;
+export function renderMarkdown(content: string): RenderedHtml {
+  return markdown.render(content.replace(/^([\t ]*)•[\t ]+/gm, "$1- ")).trim() as RenderedHtml;
 }

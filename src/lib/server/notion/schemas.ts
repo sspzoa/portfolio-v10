@@ -13,17 +13,12 @@ export const selectPropertySchema = z.object({ select: z.object({ name: z.string
 export const multiSelectPropertySchema = z.object({ multi_select: z.array(z.object({ name: z.string() })) });
 export const checkboxPropertySchema = z.object({ checkbox: z.boolean() });
 export const numberPropertySchema = z.object({ number: z.number().nullable() });
+export const relationPropertySchema = z.object({ relation: z.array(z.object({ id: z.string() })) });
 
 const notionDateSchema = z.union([z.iso.date(), z.iso.datetime({ offset: true })]);
 export const datePropertySchema = z.object({
   date: z.object({ start: notionDateSchema, end: notionDateSchema.nullable() }).nullable(),
 });
-
-export const fileSchema = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("external"), external: z.object({ url: z.url() }) }),
-  z.object({ type: z.literal("file"), file: z.object({ url: z.url() }) }),
-]);
-export const filesPropertySchema = z.object({ files: z.array(fileSchema) });
 
 export const queryResponseSchema = z.object({
   results: z.array(z.unknown()),
@@ -33,4 +28,4 @@ export const queryResponseSchema = z.object({
 });
 
 export type RichTextSegment = z.infer<typeof richTextSegmentSchema>;
-export type NotionFile = z.infer<typeof fileSchema>;
+export type DateProperty = z.infer<typeof datePropertySchema>;

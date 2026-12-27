@@ -1,0 +1,48 @@
+.footer {
+  margin-top: clamp(6rem, 14vw, 11rem);
+  background: #0c0c0d;
+  color: #f5f5f6;
+}
+
+.inner {
+  max-width: calc(var(--content) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) clamp(2rem, 4vw, 3rem);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: clamp(2rem, 8vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.045em;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 0.25s;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 1.4rem;
+  margin-top: 1rem;
+
+  a {
+    padding-block: 0.4rem;
+  }
+}
+
+.note {
+  margin-top: clamp(3rem, 8vw, 6rem);
+  color: #a3a3ab;
+  font-size: 0.9375rem;
+}

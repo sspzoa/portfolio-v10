@@ -1,0 +1,76 @@
+.records {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.row {
+  display: grid;
+  gap: 0.6rem clamp(2rem, 5vw, 5rem);
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
+
+  h3 {
+    font-weight: 700;
+  }
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+
+  dt {
+    color: var(--ink-soft);
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1.5rem;
+  align-items: baseline;
+  padding-block: 0.3rem;
+
+  small {
+    grid-row: 2;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  time {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.more summary {
+  display: inline-block;
+  padding-block: 0.7rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+@media (min-width: 56rem) {
+  .row {
+    grid-template-columns: 38% minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .list li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 4.5rem;
+
+    small {
+      grid-row: auto;
+    }
+
+    time {
+      text-align: right;
+    }
+  }
+}

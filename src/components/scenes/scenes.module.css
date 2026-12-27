@@ -1,0 +1,269 @@
+.feature {
+  position: relative;
+  overflow: clip;
+  background: var(--color);
+  color: var(--on-color);
+
+  &[data-scene="bap-net"] {
+    background: var(--dusk);
+  }
+}
+
+.stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
+  max-width: calc(var(--content) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(4.5rem, 13svh, 8.5rem) var(--gutter) clamp(3.5rem, 9svh, 6rem);
+}
+
+.clause {
+  margin-left: -0.04em;
+  font-family: var(--voice);
+  font-size: clamp(1.7rem, 8.6vw, 8.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.06em;
+}
+
+.details {
+  max-width: 30rem;
+
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+}
+
+.intro {
+  margin-top: 0.6rem;
+  font-size: 1.125rem;
+}
+
+.facts {
+  margin-top: 1.5rem;
+
+  div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+
+  dt {
+    flex-shrink: 0;
+  }
+
+  dd {
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.note {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.link {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 700;
+}
+
+.details .link {
+  margin-top: 0.9rem;
+}
+
+.device {
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.42);
+
+  &[data-device="phone"] {
+    border-radius: 9.2% / 4.25%;
+  }
+
+  &[data-device="tablet"] {
+    border-radius: 3.4% / 2.55%;
+  }
+
+  &[data-device="desktop"],
+  &[data-device="image"] {
+    border-radius: 0.75rem;
+  }
+}
+
+.visual {
+  position: relative;
+  min-width: 0;
+}
+
+.kiosk {
+  width: 78%;
+  margin-left: auto;
+}
+
+.payer {
+  position: absolute;
+  bottom: -6%;
+  left: 0;
+  width: 40%;
+}
+
+.chat {
+  width: 100%;
+}
+
+.grading {
+  width: 72%;
+  margin-top: -9%;
+  margin-left: auto;
+}
+
+.panels {
+  display: grid;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  overflow: clip;
+  padding: clamp(3rem, 7svh, 4.5rem) var(--gutter) 0;
+  background: var(--color);
+  color: var(--on-color);
+}
+
+.panelClause {
+  margin-left: -0.04em;
+  font-family: var(--voice);
+  font-size: clamp(1.6rem, 8.1vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.055em;
+}
+
+.panelIntro {
+  max-width: 28rem;
+  margin-top: 1rem;
+}
+
+.panelMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.panelVisual {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  margin-top: clamp(2rem, 5svh, 3rem);
+}
+
+.panelDevice {
+  width: min(78%, 20rem);
+  max-height: 34rem;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+
+.panelVisual:has(button) {
+  align-items: center;
+  padding-bottom: 3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .device {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    translate: 0 5rem;
+  }
+}
+
+@media print {
+  .feature,
+  .panel {
+    background: none !important;
+    color: #0c0c0d;
+    break-inside: avoid;
+  }
+
+  .visual,
+  .panelVisual {
+    display: none;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 79.99rem) {
+  .panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel {
+    padding-inline: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .panelClause {
+    font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+  }
+}
+
+@media (min-width: 80rem) {
+  .panels {
+    grid-template-columns: repeat(var(--panels), minmax(0, 1fr));
+  }
+
+  .panel {
+    min-height: min(100svh, 62rem);
+    padding-inline: clamp(1.5rem, 2.2vw, 2.25rem);
+  }
+
+  .panelClause {
+    font-size: clamp(1.75rem, 2.42vw, 2.9rem);
+  }
+}
+
+@media (min-width: 56rem) {
+  .stage {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  }
+
+  .clause {
+    grid-column: 1 / -1;
+  }
+
+  .details {
+    align-self: start;
+  }
+}
+
+@media (min-width: 78rem) {
+  .grading {
+    width: 104%;
+    margin-top: 6%;
+    margin-left: calc(-62.5% - clamp(2rem, 5vw, 5rem));
+  }
+}

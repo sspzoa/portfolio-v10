@@ -1,23 +1,22 @@
 import { profile } from "~/lib/profile";
 
 export const siteUrl = "https://sspzoa.io";
-export const siteTitle = `${profile.name} · ${profile.role}`;
+export const siteTitle = `${profile.name}, ${profile.role}`;
 
-const sitePaths = [""];
-
-export const sitemapUrls = sitePaths.map((path) => `${siteUrl}${path}`);
-
-export function canonicalUrl(pathname: string): string | undefined {
-  const path = pathname.replace(/\/+$/, "").toLowerCase();
-  return sitePaths.includes(path) ? `${siteUrl}${path}` : undefined;
+export function workPath(slug: string): string {
+  return `/work/${slug}`;
 }
 
-export const socialImage = {
-  url: `${siteUrl}/opengraph-image`,
-  width: 1200,
-  height: 630,
-  alt: `${siteTitle} 포트폴리오`,
-} as const;
+export function captureTransition(slug: string, capture: string): string {
+  return `capture-${slug}-${capture}`;
+}
+
+export function canonicalUrl(pathname: string): string {
+  return `${siteUrl}${pathname.replace(/\/+$/, "").toLowerCase()}`;
+}
+
+export const socialImage = { width: 1200, height: 630 };
+export const workSocialSize = { width: 1200, height: 675 };
 
 const profileStructuredData = {
   "@context": "https://schema.org",
@@ -33,14 +32,11 @@ const profileStructuredData = {
     name: profile.name,
     alternateName: profile.englishName,
     jobTitle: profile.role,
-    description: profile.introduction,
+    description: profile.description,
     url: siteUrl,
-    sameAs: profile.links.filter(({ href }) => href.startsWith("https://")).map(({ href }) => href),
+    email: `mailto:${profile.email}`,
+    sameAs: profile.links.map(({ href }) => href),
   },
 };
 
-function serializeJsonLd(data: object) {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
-
-export const profileStructuredDataJson = serializeJsonLd(profileStructuredData);
+export const profileStructuredDataJson = JSON.stringify(profileStructuredData).replace(/</g, "\\u003c");

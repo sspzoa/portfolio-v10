@@ -2,118 +2,124 @@
 
 ## Product
 
-This repository is Seungpyo Suh's Korean portfolio at `https://sspzoa.io`. Notion supplies the content. The user asked for the portfolio to be rebuilt as a scroll-driven story set in Toss's Moneygraphy typeface and Tossface emoji, replacing the earlier restrained reading column. Keep that direction: a full-viewport hero that hands over to the content as it scrolls away, numbered chapters that reveal, pin, and stack with the scroll, bold display type, rounded cards, generous whitespace, a responsive layout, and system light/dark themes. Motion supports the content and never hides it. Do not add a top bar or navigation header. The user removed the separate home page, so `/` is the portfolio itself and `/portfolio` is gone without a redirect. They also removed the footer's back-to-top link; the footer shows only the copyright line and the one-line Toss font credit.
+This repository is Seungpyo Suh's Korean portfolio at `https://sspzoa.io`. Notion supplies the content.
 
-Implement actual product requirements. Do not add unused state libraries, endpoints, wrappers, or architectural layers. Preserve unrelated working-tree changes. Keep README as the short profile, portfolio link, and Moneygraphy notice. Do not add code comments unless requested.
+The whole site is one Korean sentence. Each clause names a place and an act (`매점에서 계산하고,`), belongs to one product, and becomes one scene as the page scrolls. Korean puts the verb last, so the sentence only closes after every product has been seen: `쓰는 제품을 만듭니다.` Everything below follows from that idea. When a change is proposed, ask first whether it still reads as that sentence.
+
+- **Hero**: the full sentence beside one color strip per product. Pointing at a clause, or focusing it, opens the matching strip. Below 56rem the strips sit under the sentence.
+- **Scenes**: 디미페이, 밥.net, and 호랑 are full-bleed scenes; every other project with a clause joins a row of panels.
+- **Closing**: the last clause, the introduction, and a second sentence in the same grammar about working with AI agents.
+- **Quiet part**: other projects, a timetable of places, awards, and the remaining records.
+- **Case pages**: every project has its own address at `/work/[slug]`.
+
+Decisions the user made earlier and that still hold: no top bar or navigation header, no logo mark, no skip-to-content link, no automated tests or test tooling, no separate home page, no code comments unless requested, and no emoji decoration. Do not bring any of these back without a request.
+
+Implement actual product requirements. Do not add unused state libraries, endpoints, wrappers, or architectural layers. Preserve unrelated working-tree changes. Do not push unless requested.
+
+## Writing
+
+- Korean copy is plain and specific. Name the act or the number instead of praising it. Do not use the middle dot in new copy.
+- Never state a figure, award, or usage claim that Notion does not record. Aggregates keep their period and scope beside them; 디미페이's totals include the time after Seungpyo stopped developing it, and the page says so.
+- Captures come from the original code run with demo data or from public pages, and the footer says so. Do not redraw a product screen.
+- Private repositories appear as plain text, not as links that return 404.
 
 ## Runtime and commands
 
-Use Bun for package management and scripts. The application uses SolidStart 2, Solid Router, SolidJS, Vite 8, Nitro 3, Elysia, Eden, UnoCSS Wind3, Zod, markdown-it, Satori, and resvg. Node.js 24 is the production runtime. Pin direct dependency versions exactly and keep UnoCSS packages on the same version. Commit `package.json` and `bun.lock` together.
+SolidStart 2, Solid Router, SolidJS, Vite 8, Nitro 3, Zod, and markdown-it, with plain CSS modules. Bun manages packages and scripts; Node.js 24 is the production runtime. Pin direct dependency versions exactly and commit `package.json` with `bun.lock`.
 
 | Command | Purpose |
 | --- | --- |
-| `bun install --frozen-lockfile` | Install the recorded dependency versions |
-| `bun run dev` | Start Vite at `http://127.0.0.1:3000` |
-| `bun run lint` | Check Biome formatting and lint rules |
+| `bun run dev` | Vite at `http://127.0.0.1:3000` |
+| `bun run check` | Biome, TypeScript, and the production build |
 | `bun run lint:fix` | Apply Biome fixes; review the diff afterward |
-| `bun run typecheck` | Check TypeScript without emitting files |
-| `bun run build` | Build the Node production output |
-| `bun run check` | Run lint, type checking, and the production build |
 | `bun run start` | Serve `.output/server/index.mjs`, loading `.env.local` when present |
-| `bun run preview` | Preview the build through Vite |
 | `NITRO_PRESET=vercel bun run build` | Produce Vercel deployment output |
-| `bun outdated` | Inspect dependency updates |
+| `bun run snapshot` | Save the current Notion content as the bundled fallback (dev server must be running) |
+| `bun run fonts` | Rebuild the two font subsets from the snapshot, captions, and source copy |
+| `bun run media` | Rebuild optimized captures, award photos, and case-page social images |
+| `bun run social` | Rebuild the icons from the snapshot |
 
-The user removed automated tests and their tooling. Do not reintroduce them without a request. Application and build changes require `bun run check` plus relevant runtime verification. Documentation-only changes require content and diff review. Building deployment output is not proof of a successful deployment.
+After changing Notion text, run `snapshot` and then `fonts`. After adding a capture or an award photo, run `media`. The site stays correct without these steps; they keep the fallback current and the font files complete.
 
-## Layout and boundaries
-
-Keep the official create-solid basic layout and the built-in `~` alias. Do not add `features`, `shared`, or another top-level server layer.
+## Layout
 
 | Location | Responsibility |
 | --- | --- |
-| `src/app.tsx` | Router, metadata provider, error boundary, root Suspense, stylesheet imports |
-| `src/entry-client.tsx` | Solid hydration |
-| `src/entry-server.tsx` | HTML document, viewport, theme color, icons, assets, async SSR |
-| `src/routes` | Page routes, thin API adapters, metadata routes, dynamic OG, 404 |
-| `src/components` | Typed presentation and section composition |
-| `src/app.css` | Reset, document defaults, Moneygraphy font faces, focus, motion, print styles |
-| `src/tossface.css` | Tossface font faces for the official CDN files |
-| `src/tokens.css` | Design tokens |
-| `uno.config.ts` | Wind3 utilities, token mapping, shortcuts, scroll-story variants and animations, content extraction |
-| `vite.config.ts` | Official SolidStart, UnoCSS, and Nitro plugin configuration |
-| `src/lib/portfolio` | Domain schemas, inferred types, result types, Solid Router query |
-| `src/lib/server/api` | Elysia app and direct server Eden client |
-| `src/lib/api-client.ts` | Typed HTTP Eden client factory |
-| `src/lib/server/notion` | Notion HTTP transport, pagination, raw schemas, property readers, errors |
-| `src/lib/server/portfolio` | Source configuration, page schemas, mapping, repository, section loading |
-| `src/lib/server/markdown.ts` | Server-only CommonMark rendering and link safety |
-| `src/lib/server/portfolio/render-portfolio.ts` | Convert validated portfolio Markdown into typed presentation HTML |
-| `src/lib/server/og-image.ts` | In-memory dynamic social image generation |
-| `src/lib/server/env.ts` | Lazy credential validation |
-| `src/lib/server/security-headers.ts`, `src/middleware.ts` | Response security and dynamic cache policy |
-| `src/lib/profile.ts`, `src/lib/seo.ts` | Public profile, canonical URLs, metadata, safe JSON-LD |
-| `assets` | Licensed OG fonts |
-| `public` | Directly served `favicon.ico`, `favicon.svg`, and `apple-touch-icon.png` |
+| `src/routes` | Pages, thin API routes, `robots.txt`, `sitemap.xml`, 404 |
+| `src/components` | Presentation. Each component owns a `*.module.css` beside it |
+| `src/components/scenes` | The sentence's scenes and the three interactive pieces |
+| `src/styles/app.css` | Reset, custom properties, document defaults |
+| `src/lib/content/schemas.ts` | Domain schemas and types |
+| `src/lib/views.ts` | What each page receives |
+| `src/lib/server/notion` | Notion transport, pagination, raw schemas, property readers |
+| `src/lib/server/content` | Sources and mapping, loading with fallback, `snapshot.json` |
+| `src/lib/server/views.ts` | Content to page views; the only place Markdown becomes HTML |
+| `src/lib/media` | Generated manifests for images and fonts |
+| `public/media`, `public/fonts` | Generated files with content hashes in their names |
+| `tools/thumbnails/projects` | Original captures, logos, and their provenance |
 
-Use descriptive kebab-case filenames, English identifiers, explicit imports, and named exports except framework entry points. Avoid barrels mixing client and server code. Keep credentials, authenticated clients, repositories, loaders, and API instances behind `import "server-only"`. Browser code imports API types with `import type`, never the server instance. Generic Notion utilities must not import portfolio mapping or UI. Domain schemas have no UI or server imports. Components receive typed data.
+Use kebab-case filenames, English identifiers, explicit imports, and named exports except framework entry points. Keep credentials and loaders behind `import "server-only"`. Components receive views, never raw content, and must not import the media or font manifests, which would ship them to the browser.
 
-## Rendering and API
+## Content
 
-The portfolio route (`/`) preloads `getPortfolio`, reads it with `createAsync`, and renders static metadata and safely serialized JSON-LD. Its `"use server"` query calls `serverApi.portfolio.get()` and then `renderPortfolio` to prepare HTML for presentation. The direct Eden client uses `treaty(apiApp)`; SSR must not make an HTTP request to itself. Elysia owns the portfolio endpoint and calls `loadPortfolio`. The Router root renders the canonical link outside the Suspense boundary, because `@solidjs/meta` does not de-duplicate `link` tags when the boundary re-runs; the Moneygraphy Pixel preload sits beside it for the same reason.
+Notion data sources are listed in `src/lib/server/content/sources.ts`. Preserve their IDs and property names.
 
-Keep `apiApp` prefixed with `/api`, chain its routes, and export `ApiApp = typeof apiApp` for inference. SolidStart route adapters pass `event.request` to `apiApp.fetch`. `/api` returns the static public profile; `/api/health` reports application availability. Neither requires Notion credentials. Check Eden's `error` before consuming `data`. Use `createApiClient(origin, options)` only for HTTP consumers. Keep `parseDate: false` on both Eden clients so date-shaped Notion text stays a string.
+Projects carry the structure of the site:
 
-Load all portfolio sections concurrently and resolve them before returning. Convert section failures to safe messages and retain successful sections. Omit empty sections. Keep `createHandler` in `mode: "async"`; initial HTML must contain successful sections and collapsed descriptions. Use one root Suspense boundary, without section streaming or client requests to reveal existing descriptions.
+| Property | Meaning |
+| --- | --- |
+| `scene`, `sceneOrder` | The clause and its place in the sentence. An empty `scene` puts the project in the list instead |
+| `intro` | Two or three sentences for the scene |
+| `color` | A color taken from the product's own interface. 밥상 is black because it is used without looking |
+| `facts` | One `라벨 \| 값` per line; the `기준` line becomes the note about period and scope |
+| `problem`, `work`, `outcome` | The three chapters of the case page |
+| `stack`, `role`, `teamSize`, `links` | Case-page details. A link label ending in `(비공개)` renders as text |
+| `slug` | The address, and the name of the capture folder |
 
-Keep Router `explicitLinks` so normal anchors retain browser focus behavior. Use reactive prop reads, `For`, `Show`, and memos where needed. Do not destructure reactive props or snapshot derived state. Native Solid signals/stores are sufficient when client state is needed. Never share mutable user data or a QueryClient across server requests.
+`Awards.project` relates each award to the project that won it. `Practices` holds the second sentence. Activities with the role `수상` repeat the awards and are not shown. A project without an end date is ongoing.
 
-The portfolio reading order is introduction, projects, careers, skills, awards, experiences, education, certificates, and activities. Lead with built products and professional work before supporting credentials.
+Production reads Notion live. Add new properties first, deploy and verify the new reader, then remove obsolete properties.
 
-Reusable cover artwork lives in `tools/thumbnails`. Read its README and capture guide before creating covers. The renderer and 21 final presets preserve the 1600 × 900 v5 compositions with their real source captures and logos. Keep generated output out of Git, record source versions and demo limitations, and do not copy the portfolio's yellow accent into cover decorations.
+Load every section concurrently. A row that fails validation is skipped with a log; a section that fails keeps its last good value, or the bundled snapshot. The page therefore never shows an error for missing content. Notion gets four seconds in total before the page is served from what is already known. Log only the section, error kind, status, and cause category; never messages, payloads, or tokens.
 
-Awards read their images from the Notion `photos` files property and render them at their original aspect ratio. Award titles open the same `DetailDialog` used by projects instead of navigating to Notion. Preserve their original record-link appearance: the ↗ indicator, diagonal hover/focus movement, and transparent underline that becomes the accent color on hover. Keep every photo in property order; an award without photos remains a plain title. Both modal types share their header, close button, backdrop handling, native commands, keyboard behavior, and scroll containment. Award page bodies are not a second image source.
+The Notion transport keeps API version `2025-09-03`, a 15-second attempt timeout that covers the response body, at most three attempts, and a five-second limit on `Retry-After`.
 
-Main projects stay visible as feature cards: the 16:9 Notion page cover framed by a `--line` hairline, with the icon, period, team size, Moneygraphy title, and short description beside it from `lg` and below it on narrower screens. Where the viewport is tall enough they pin and stack as the page scrolls. Side projects and the other certificates sit in initially closed native `details`; side projects form a cover-and-caption grid with three columns from `lg`, two from `sm`, and one below it. A project without a cover shows its name on the tile. Each card's title is a button stretched over the whole card that opens a native modal `dialog` holding the icon, title, cover, short description, tags, and full description, all server-rendered and closed initially. The open and close buttons use `command`/`commandfor` so the modal works before hydration; the `showModal()`/`close()` handlers act only where commands are unsupported, so the two paths never run together. `closedby="closerequest"` keeps Esc, and the backdrop dismisses it on `click`, only when the press started and ended outside the dialog box, so the tap or click has finished before the dialog closes; the backdrop `pointerdown` prevents default so focus returns to the card. Do not dismiss on `pointerdown` or with `closedby="any"`: on touch the closing gesture's trailing click lands on the card underneath and reopens it. Every close sets `data-dialog-shield` on the root for 400 ms, which turns off pointer events on `body` so a quick second tap cannot reach the page. While a modal is open, `html:has(dialog:modal)` locks page scroll and overscroll and turns off pointer events on `body`, with the dialog itself re-enabled; the dialog's `overscroll-behavior: contain` keeps touch scrolling inside it. Before hydration the backdrop does not dismiss; the close button and Esc do. Long tags truncate to one line. Preserve keyboard operation and existing DOM content: a focused card rises above the cards stacked over it, and a focused hero link brings the pinned hero back in front of the content. Career, experience, and education entries sit on a timeline; their logos remain visible, and projects show their Notion page icons when set. Notion and the server mappers keep their newest-first order; `TimelineEntries` sorts each list chronologically for display (start date, then end date, ongoing entries last), so the oldest entry is at the top and the present is at the bottom. The spine is drawn per entry, as a `--line` connector from each logo tile down to the next one, so it ends at the newest entry's tile and a single entry has none. Each connector fills with `--accent` from top to bottom, from its own tile toward the newer one, so the growth points at the present. The fill's tip follows the middle of the viewport: the connector's view timeline has a 50% end inset, which moves its trigger edge to the viewport's center, and runs linearly over `entry-crossing 0%` to `entry-crossing 100%`, from its top edge to its bottom edge crossing that line. A connector therefore finishes exactly as the next tile reaches the center, the last one as the newest entry's tile does, for any list length and segment height. Each ongoing entry's tile carries an `--accent` ring that is drawn by the scroll and continues the fill: the tile names its own view timeline `--ring` with the same 50% end inset (`view-timeline-ring-center`), and the ring, a `::before` 0.375rem outside the tile, scales from 0.8 and fades in linearly over that timeline's `entry-crossing 0%` to `entry-crossing 100%`, which is the tile's top edge to its bottom edge crossing the viewport's center. It therefore starts exactly where the incoming connector finishes and completes once the whole tile has passed the center. Ongoing entries sort last, so every ring sits at the bottom of its list and follows the connector that arrives at its tile; an ongoing first entry, which has no incoming connector, starts the same way. The timeline is named on the tile because the pseudo-element's own box, larger than the tile, would shift the range. Without scroll motion the ring is shown complete. One fill spanning a whole list was ruled out because on a long list it would finish off screen. Skills are grouped into category cards; only main skills display icons, and main skills come first within each category. Display logos and icons in their original colors on white tiles in both themes, so dark marks stay visible. Entry icons hang beside the title so titles and descriptions share one text edge; an entry without an icon shows a monogram tile of its first character. Ongoing periods carry a small `--accent` dot beside the date.
+## Rendering and caching
 
-## Notion and errors
+Pages preload a query, read it with `createAsync`, and render with `mode: "async"`, so the HTML is complete without JavaScript. The router uses `explicitLinks`: every navigation is a real page load, joined by a cross-document view transition. `captureTransition` gives a capture the same transition name on both pages, so it travels from the scene to the case page. Speculation rules prefetch those pages on hover.
 
-Keep `NOTION_TOKEN` in ignored `.env.local` locally and deployment environment variables in production. Validate lazily so static routes work without credentials. Never expose tokens, raw authenticated request objects, or Notion response bodies in browser bundles, HTML, serialized state, logs, or user-facing errors.
+Successful pages are cached by the CDN for a minute and served stale for a week while they refresh. This is safe because the HTML contains no signed Notion URLs. A page built from stale content sets `locals.stale` and is sent with `no-store`, as are errors and everything in development. The Content-Security-Policy nonce is generated per render and cached together with its page; no visitor input is ever rendered, which is what makes sharing it acceptable. Keep `script-src` on the nonce with `'strict-dynamic'`.
 
-Preserve Notion API version `2025-09-03`, uncached requests, and a 15-second attempt timeout covering response-body consumption. Limit retryable failures to three attempts. Use 1-second and 2-second fallback delays and honor valid `Retry-After` seconds when longer, up to 5 seconds; a longer `Retry-After` ends the retries so the section fails safely instead of holding the page. Pagination must finish completely and fail safely for missing/repeated cursors or invalid responses.
+Allow only HTTP, HTTPS, and mailto links in Markdown. `RenderedHtml` marks output of the trusted renderer; never cast other strings to it.
 
-Preserve source IDs, property names, and sorting in `sources.ts`. Validate raw pages before mapping and domain entities afterward. Keep `Certificate`, `certificateSchema`, `fetchEducation`, and source key `educations`. Careers and experiences share `roleSchema`. Page icons that are not files map to `null` instead of failing the section. Awards, certificates, and education remain distinct. Ongoing labels are opt-in for career, experience, and education; projects and single-day records retain their intended date labels.
+## Design
 
-Log safe structured diagnostics: section, recognized error kind, HTTP status and retryability where available, and a bounded cause category. Never log arbitrary error messages, causes, stacks, or payloads that may contain credentials/content. User-facing messages remain separate from diagnostics.
+**Type has roles.** Hahmlet at weight 600 (`--voice`) sets the sentence and nothing else, so anything in it is read as part of the sentence. Wanted Sans (`--text`) sets everything that is a fact. Do not use Hahmlet for section titles, names, or numbers.
 
-## Content, styling, and metadata
+**Color belongs to products.** The page itself is black, white, and grays that follow the system theme. Every other color comes from a project's `color`, and `colorPair` picks black or white text for it. Do not introduce a site accent color. `--dusk` is 밥.net's background, darkened until white text passes 4.5:1.
 
-Keep `/api/portfolio` domain fields as Markdown. Convert Markdown only in the server query presentation step; components accept branded `RenderedHtml` through `RenderedPortfolioData` and never import the parser. The brand documents trusted renderer provenance; it is not a sanitizer. Never cast untrusted strings to `RenderedHtml`. Keep markdown-it and its dependencies out of client bundles.
+**Captures are large and real.** They stand on their product's color. No cards, pills, badges, icons, or decorative gradients.
 
-Markdown is synchronous CommonMark with raw HTML disabled and Unicode bullet normalization. Allow only HTTP, HTTPS, and mailto links; blocked links retain their formatted labels. Allowed links use `target="_blank"` and `rel="noopener noreferrer"`. Render unmanaged images as alt text and CMS headings as paragraphs. Only trusted renderer output and safely escaped static JSON-LD may enter `innerHTML`.
+**Motion explains.** The strips open, captures settle into place, bars extend along time, and payments fill in with the scroll. Strips move with `clip-path` and `translate` only, because animating their width counts as layout shift. The opening runs once, stops within five seconds, and yields to scrolling, clicks, and keyboard focus. Hovering does not interrupt it: the strip being pointed at opens when it ends. Nothing depends on motion to become visible, and `prefers-reduced-motion` shows the final state.
 
-Use the standard `UnoCSS()` Vite plugin before SolidStart, with `virtual:uno.css` imported in `src/app.tsx`. Use the same default mode in development and production. Do not replace dependency-internal hooks, patch node_modules, introduce experimental extraction modes, or restore PostCSS as a workaround. Review official release notes and installed APIs before changing framework configuration; verify both generated CSS and the page.
+The interactive pieces are arguments, not ornaments:
 
-Keep document styles in `src/app.css`, tokens in `src/tokens.css`, and component styles in statically extractable JSX utilities. Dynamic classes need complete literal alternatives. The compact layout uses the `max-sm:` variant, whose breakpoint is 40rem. Wide screens use `lg:` (64rem): a chapter puts its sticky heading (number chip above the title) in a 17rem rail beside its content, while 프로젝트 passes `layout="wide"` to `Section` so the heading sits above full-width cards. The chapter marker is the number chip alone: the user found an emoji beside the number awkward, so do not add one back without a request. The first paragraph of 소개 is the statement, set in `font-display text-statement`. Body text is Wanted Sans: the 1.0.3 variable stylesheet, split by Unicode range, is linked from the document head from jsdelivr, with weight 400 for text and 600 (`font-semibold`) for entry titles and emphasis. Moneygraphy Rounded (`font-display`) sets the hero name, chapter titles, feature project and dialog titles, the statement, and status page titles. Moneygraphy Pixel (`font-pixel`) is a sparing accent for chapter numbers, dates, counts, skill categories, and the hero byline. Both faces have a single weight, so pair them with `font-normal`. Body text uses `--tracking-body`. Shortcuts are for substantial repetition; instance spacing remains on the element. Font-size utilities inherit line height unless intentionally overridden.
+- `PaymentField` draws exactly one dot per payment, reading both counts from `facts`. If the facts are missing, it is not rendered. Keep the count exact.
+- `LiveMenu` shows today's menu from 밥.net's public API and falls back to the capture.
+- `SpokenTable` reads dish positions with the sentence the real app used.
 
-Moneygraphy loads from Toss's own host at the user's request, not from this repository: `Moneygraphy-Rounded-1.1.woff2` and `Moneygraphy-Pixel_1.1.woff2` under `https://static.toss.im/assets/homepage/moneygraphy-font/font/`, the files the official page `https://toss.im/moneygraphy-font` serves. Its license allows free use but forbids modifying or redistributing the typeface, so never bundle, re-host, subset, or convert the files, and keep the notice in README. `src/app.css` declares both faces with `font-display: swap`. The document head preconnects to the host and preloads Rounded for every page, and the Router root preloads Pixel only for the portfolio, the one page whose first viewport uses it. Font requests are CORS requests, so the preconnect and both preloads carry `crossorigin`; the host answers them with `Access-Control-Allow-Origin: *`. `font-src` in the Content-Security-Policy lists the host. Caching is the host's own (`max-age=86400`); no route rule covers the fonts.
+`/api/menu` must stay gentle: 밥.net's server bans clients that send bursts or collect 404s. It asks one day at a time per cafeteria, stops at the first menu or error, looks at most three days ahead, and keeps the result for half an hour. Never crawl that API from a script, and use a recorded response when testing.
 
-Tossface loads from the official jsdelivr files, pinned to v1.6.1. `src/tossface.css` declares the twelve subsets itself instead of linking `dist/tossface.css`, because that stylesheet writes emoji sequences as `unicode-range` values, which is invalid and makes browsers download an extra subset for any emoji; keep the copyright header. `--font-body` ends with Tossface after the text fonts, the named local fallbacks, and `sans-serif`, so it renders emoji in Notion content without taking the digits and symbols its ranges also cover. Do not put `system-ui` or `-apple-system` ahead of it, because Safari resolves emoji from the system cascade first. Decorative emoji use `font-emoji` with `aria-hidden`, come from the subset the page already loads (currently `09`), and are never recolored or redrawn. The `↗` indicator uses `font-text` so a missing glyph cannot fall through to the emoji font. The footer credit is the attribution the Tossface guideline asks for.
+Fonts are OFL subsets of exactly the characters the site uses, 10 KB and about 120 KB. When content contains a character outside them, the server adds the full stylesheets to that page. `tools/fonts/menu-glyphs.txt` lists characters common in menus.
 
-Colors are White `#ffffff`, Black `#000000`, and deep yellow `#f5b300`. `--accent` is that yellow for graphics such as the hero flood, the progress bar, chapter number chips, the timeline fill, the ongoing tile ring, the ongoing-period dot, and the favicon; text on it uses `--on-accent`. Links are ink text with a 2px `--accent` underline that turns to the text color on hover; yellow on white is only 1.9:1, so the underline is decoration and the focus ring uses `--accent-text`, a dark gold in the light theme and the yellow itself in the dark theme. The neutral grays and selection shades are derived from them. Buttons are pills: `button-primary` is an ink block with canvas text that turns yellow with `--on-accent` text on hover, and `button-secondary` is a `--surface` block that turns ink. Chapters are separated by whitespace, cards sit on `--surface`, and rows inside a list are separated by `--line` hairlines.
+## Media
 
-The user removed the skip-to-content link; do not reintroduce it without a request. Preserve visible focus, semantic headings, accessible disclosures, reduced motion, print styles, and layouts without horizontal overflow. Scroll motion is CSS only: scroll-driven animations of `transform` and `opacity`, declared in `uno.config.ts` and applied through the `story:` variant, which requires screen media, no reduced-motion preference, and `animation-timeline` support. Without those the page is the same content in a static layout, so nothing may depend on an animation to become visible, and no script or animation library is involved. `pin:` adds a minimum viewport height for the pinned hero, and `stack:` adds the sizes at which a stacked project card still fits the viewport; revisit those sizes when a card's content grows. View timelines set their inset to zero because the document's `scroll-padding-top` would otherwise shift them. The hero stays pinned for 150svh while the scroll cue's accent disc scales up to cover it and the content sheet slides over; entries, cards, and chapter headings rise in on their own view timelines, each timeline connector scales up on its own view timeline, each ongoing tile's ring scales in on the tile's view timeline, the progress bar scales with the scroll, and animations that run on load are finite. Keep the charcoal browser theme color. Nitro route rules apply the static security headers to every response, with `/_build/assets/**` repeating them for the Vercel preset; middleware also sets them on dynamic responses. The Content-Security-Policy is set only by the middleware, because it carries a per-request nonce that `entry-server.tsx` passes to SolidStart; never add it to a route rule, which would overwrite the nonce. Keep `script-src` on the nonce with `'strict-dynamic'` and without `'unsafe-inline'` or `'unsafe-eval'`.
+Captures live in `tools/thumbnails/projects/<slug>/screens` with a `source.json` that records where they came from. The device type is inferred from the aspect ratio. Every capture needs an entry in `tools/media/captions.json`, which serves as both alternative text and caption; the order of its entries is the order on the site, and the first one becomes the thumbnail.
 
-HTML and API responses use `Cache-Control: no-store`, set on both `headers` and `errHeaders` so error responses keep it. `/opengraph-image`, `/robots.txt`, and `/sitemap.xml` have static inputs and, in production builds, may be cached for an hour by browsers and a day by the CDN; the middleware grants this only after the route returns a successful `Response`, so their error responses stay `no-store`, and the dev server serves them `no-store` as well. A missing path under `/_build/assets/**` is a known exception: Nitro applies its immutable asset rule after the middleware.
+Award photos come from Notion. The venture-startup certificate shows a date of birth, so `tools/media/build.mjs` covers that line. Check new certificates for personal details before publishing them.
 
-Canonical URLs use `https://sspzoa.io`. Metadata, robots, sitemap, and JSON-LD use static configuration without Notion. `/opengraph-image` renders a 1200×630 PNG on demand. Satori accepts plain element objects and bundled font buffers, emitting SVG paths; resvg renders the SVG asynchronously without system fonts. Use Nitro's `traceDeps: ["satori", "harfbuzzjs*"]` to package its Node/WASM dependencies without rebundling them. Keep generation offline and in memory: no temporary fonts, process cleanup hooks, or build-time PNG. Preserve bundled font licenses and glyph coverage when changing copy.
+The composite covers from `tools/thumbnails` are uploaded to Notion as page covers and serve as the case pages' social images. `/opengraph-image.png` renders the home image and missing case covers with Satori and Resvg. The hero and social images share `src/lib/symbols.ts`. `bun run fonts` also builds server-only WOFF files in `assets/fonts`.
 
-The site has no logo mark; the name set in Moneygraphy Rounded is its identity, and the user moved away from a mark on purpose, so do not add one back without a request. The portfolio opens with the centered `ProfileHeader`: the name as the only title with four Tossface stickers around it, a byline joining the English name and role with a middot, the introduction, and the links as pill buttons. The favicons are a plain `--accent` disc: `public/favicon.svg` is the source, and `public/favicon.ico` (32 px) and `public/apple-touch-icon.png` are rendered from it together, the touch icon on an opaque white canvas because iOS fills transparency with black. The OG image centers the English name and role on a white canvas, without a mark.
+## Verification
 
-## Verification and delivery
-
-Inspect the diff and preserve earlier accepted UI changes. For styles or rendering, check desktop/mobile, light/dark, reduced motion, keyboard disclosures, initial HTML, and styles without JavaScript. For scroll motion, also check WebKit, short and landscape viewports, keyboard focus on pinned and stacked elements, and which font files the page requests. For UnoCSS configuration, also verify a newly introduced utility through HMR and the production CSS output.
-
-For API/content changes, check status codes, safe partial failures, retries with injected responses, pagination, and Eden behavior as relevant. Use local fixtures or temporary verification scripts rather than live Notion for failure cases. Do not add permanent test tooling without authorization.
-
-For OG changes, inspect the actual PNG, dimensions, offline operation, and concurrent requests. Check that client assets contain no server credentials or server-only libraries. Verify Vercel output when changing build/deployment configuration. Report only checks actually performed and distinguish local verification from deployment. Do not push unless requested.
+Run `bun run check`, then look at the result. For visual changes, check 320 to 2560 px, both themes, reduced motion, keyboard focus, print, and WebKit as well as Chromium. Confirm that layout shift stays at zero and that the HTML is complete without JavaScript. For content changes, simulate Notion failures with a local fetch replacement instead of breaking the live workspace. Report only checks that were actually performed, and keep local verification distinct from deployment.

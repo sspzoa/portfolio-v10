@@ -1,4 +1,3 @@
-import type { APIEvent } from "@solidjs/start/server";
-import { apiApp } from "~/lib/server/api/app";
+import { profile } from "~/lib/profile";
 
-export const GET = (event: APIEvent) => apiApp.fetch(event.request);
+export const GET = () => Response.json(profile);

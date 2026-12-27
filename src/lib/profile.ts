@@ -1,13 +1,12 @@
-const introduction = "무엇을 만들지 고민하고, 더 나은 제품이 될 때까지 다듬습니다.";
-
 export const profile = {
   name: "서승표",
   englishName: "Seungpyo Suh",
-  role: "Product Engineer",
-  introduction,
-  description: introduction,
+  role: "프로덕트 엔지니어",
+  closing: "쓰는 제품을 만듭니다.",
+  description:
+    "매점에서 계산하고, 급식 메뉴를 찾아보고, 교실에서 코딩을 배울 때 쓰는 제품을 만듭니다. 프로덕트 엔지니어 서승표의 포트폴리오입니다.",
+  email: "me@sspzoa.io",
   links: [
-    { href: "mailto:me@sspzoa.io", label: "이메일" },
     { href: "https://github.com/sspzoa", label: "GitHub" },
     { href: "https://linkedin.com/in/seungpyosuh", label: "LinkedIn" },
   ],
