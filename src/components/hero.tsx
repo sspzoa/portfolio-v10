@@ -32,21 +32,14 @@ export function Hero(props: { scenes: SceneView[] }) {
   }
 
   onMount(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || window.scrollY > 0) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const step = (index: number) => {
       if (index === props.scenes.length) return select(hovered);
       setActive(index);
       timer = setTimeout(step, openingStep, index + 1);
     };
     timer = setTimeout(step, openingDelay, 0);
-    const interrupt = () => {
-      if (timer) select(hovered);
-    };
-    window.addEventListener("scroll", interrupt, { once: true, passive: true });
-    onCleanup(() => {
-      stopOpening();
-      window.removeEventListener("scroll", interrupt);
-    });
+    onCleanup(stopOpening);
   });
 
   return (

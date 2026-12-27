@@ -100,7 +100,7 @@ Allow only HTTP, HTTPS, and mailto links in Markdown. `RenderedHtml` marks outpu
 
 **Captures are large and real.** They stand on their product's color. No cards, pills, badges, icons, or decorative gradients.
 
-**Motion explains.** The strips open, captures settle into place, bars extend along time, and payments fill in with the scroll. Strips move with `clip-path` and `translate` only, because animating their width counts as layout shift. The opening runs once, stops within five seconds, and yields to scrolling, clicks, and keyboard focus. Hovering does not interrupt it: the strip being pointed at opens when it ends. Nothing depends on motion to become visible, and `prefers-reduced-motion` shows the final state.
+**Motion explains.** The strips open, captures settle into place, bars extend along time, and payments fill in with the scroll. Strips move with `clip-path` and `translate` only, because animating their width counts as layout shift. The opening runs once and stops within five seconds. Scrolling and hovering do not interrupt it: the page scrolls freely while it plays, and the strip being pointed at opens when it ends. Focusing a clause stops it. Nothing depends on motion to become visible, and `prefers-reduced-motion` shows the final state.
 
 The interactive pieces are arguments, not ornaments:
 
