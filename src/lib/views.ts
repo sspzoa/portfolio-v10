@@ -22,6 +22,7 @@ export interface AwardView {
   date: string | null;
   project: { slug: string; name: string } | null;
   photo: PictureSource | null;
+  document: PictureSource | null;
 }
 
 export interface SceneView {

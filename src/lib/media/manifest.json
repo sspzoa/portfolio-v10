@@ -435,8 +435,8 @@
     "136cc9b7-2a9c-805e-aeac-c22933fce0e1": {
       "width": 2016,
       "height": 2876,
-      "avif": "/media/awards/136cc9b72a9c-360.19e49568.avif 360w, /media/awards/136cc9b72a9c-1080.c32784ab.avif 1080w",
-      "fallback": "/media/awards/136cc9b72a9c-360.cf315a54.webp"
+      "avif": "/media/awards/136cc9b72a9c-360.87650f42.avif 360w, /media/awards/136cc9b72a9c-1080.961885dd.avif 1080w",
+      "fallback": "/media/awards/136cc9b72a9c-360.fceed514.webp"
     },
     "131cc9b7-2a9c-805c-bc1a-fad93e21bc73": {
       "width": 2128,
@@ -499,5 +499,55 @@
     "tastebyyou": "/media/tastebyyou/social.ae5b696c.jpg",
     "snnect": "/media/snnect/social.7c92aa6a.jpg",
     "dimipay-v2": "/media/dimipay-v2/social.a157ee1c.jpg"
+  },
+  "awardDocuments": {
+    "198cc9b7-2a9c-80cd-9971-fc2891c3730f": {
+      "width": 1077,
+      "height": 1460,
+      "avif": "/media/award-documents/198cc9b72a9c-360.ed89bb52.avif 360w, /media/award-documents/198cc9b72a9c-1077.050d626c.avif 1077w",
+      "fallback": "/media/award-documents/198cc9b72a9c-360.0eff2f61.webp"
+    },
+    "136cc9b7-2a9c-805e-aeac-c22933fce0e1": {
+      "width": 1050,
+      "height": 1498,
+      "avif": "/media/award-documents/136cc9b72a9c-360.cc9a52d8.avif 360w, /media/award-documents/136cc9b72a9c-1050.40af2438.avif 1050w",
+      "fallback": "/media/award-documents/136cc9b72a9c-360.6285eebf.webp"
+    },
+    "131cc9b7-2a9c-805c-bc1a-fad93e21bc73": {
+      "width": 1083,
+      "height": 1452,
+      "avif": "/media/award-documents/131cc9b72a9c-360.75d0b10e.avif 360w, /media/award-documents/131cc9b72a9c-1080.127ef2bb.avif 1080w",
+      "fallback": "/media/award-documents/131cc9b72a9c-360.dc68defb.webp"
+    },
+    "12ccc9b7-2a9c-809a-9a2b-eb42fdeb67a6": {
+      "width": 1080,
+      "height": 1456,
+      "avif": "/media/award-documents/12ccc9b72a9c-360.3cc35190.avif 360w, /media/award-documents/12ccc9b72a9c-1080.d986b3d7.avif 1080w",
+      "fallback": "/media/award-documents/12ccc9b72a9c-360.42e045b8.webp"
+    },
+    "53f8c399-1424-4843-a462-e10d5829100d": {
+      "width": 1060,
+      "height": 1484,
+      "avif": "/media/award-documents/53f8c3991424-360.ef26d758.avif 360w, /media/award-documents/53f8c3991424-1060.d7675620.avif 1060w",
+      "fallback": "/media/award-documents/53f8c3991424-360.d181d047.webp"
+    },
+    "c6258df9-77db-4a32-9bf2-8b8d8b79992c": {
+      "width": 1070,
+      "height": 1470,
+      "avif": "/media/award-documents/c6258df977db-360.738f1a34.avif 360w, /media/award-documents/c6258df977db-1070.3f93994c.avif 1070w",
+      "fallback": "/media/award-documents/c6258df977db-360.9a5788d4.webp"
+    },
+    "8973ed54-ae26-4417-8f6c-5e2f989c7a06": {
+      "width": 1060,
+      "height": 1484,
+      "avif": "/media/award-documents/8973ed54ae26-360.2351f7f9.avif 360w, /media/award-documents/8973ed54ae26-1060.7602fb8e.avif 1060w",
+      "fallback": "/media/award-documents/8973ed54ae26-360.bd98abb4.webp"
+    },
+    "cfd15ddd-6a30-4c87-a4c1-0be5ea933693": {
+      "width": 1065,
+      "height": 1477,
+      "avif": "/media/award-documents/cfd15ddd6a30-360.7c9f7bfa.avif 360w, /media/award-documents/cfd15ddd6a30-1065.06b68807.avif 1065w",
+      "fallback": "/media/award-documents/cfd15ddd6a30-360.3bad573d.webp"
+    }
   }
 }

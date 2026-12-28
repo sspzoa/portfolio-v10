@@ -20,10 +20,6 @@ const widths = {
   award: [360, 1080],
 };
 
-const redactions = {
-  "136cc9b7-2a9c-805e-aeac-c22933fce0e1": [{ x: 0.3755, y: 0.4364, width: 0.198, height: 0.0289 }],
-};
-
 function deviceFor(width, height) {
   const ratio = height / width;
   if (ratio > 1.9) return "phone";
@@ -96,19 +92,6 @@ async function download(file) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-async function redact(input, areas) {
-  const { width, height } = await sharp(input).metadata();
-  const boxes = areas.map(
-    (area) =>
-      `<rect x="${area.x * width}" y="${area.y * height}" width="${area.width * width}" height="${area.height * height}" rx="6" fill="#aaa598"/>`,
-  );
-  const overlay = Buffer.from(`<svg width="${width}" height="${height}">${boxes.join("")}</svg>`);
-  return sharp(input)
-    .composite([{ input: overlay }])
-    .png()
-    .toBuffer();
-}
-
 async function buildCaptures() {
   const captions = JSON.parse(await readFile(path.join(root, "tools/media/captions.json"), "utf8"));
   const order = Object.keys(captions);
@@ -139,14 +122,27 @@ async function buildAwards(token) {
   for (const page of await queryAll(token, awardsSource)) {
     const [photo] = page.properties.photos.files;
     if (!photo) continue;
-    let input = await sharp(await download(photo))
+    const input = await sharp(await download(photo))
       .rotate()
       .toBuffer();
-    if (redactions[page.id]) input = await redact(input, redactions[page.id]);
     awards[page.id] = await picture(input, "awards", page.id.replaceAll("-", "").slice(0, 12), widths.award);
   }
   console.log(`awards    ${Object.keys(awards).length}`);
   return awards;
+}
+
+async function buildAwardDocuments(awards) {
+  const directory = path.join(root, "tools/media/awards");
+  const files = new Set(await readdir(directory));
+  const documents = {};
+  for (const id of Object.keys(awards)) {
+    const file = `${id}.png`;
+    if (!files.has(file)) continue;
+    const name = id.replaceAll("-", "").slice(0, 12);
+    documents[id] = await picture(path.join(directory, file), "award-documents", name, widths.award);
+  }
+  console.log(`documents ${Object.keys(documents).length}`);
+  return documents;
 }
 
 async function buildSocialImages(token) {
@@ -164,11 +160,19 @@ async function buildSocialImages(token) {
   return social;
 }
 
-const token = await readToken();
-if (!token) throw new Error("NOTION_TOKEN is required to read award photos and project covers");
+async function buildMedia() {
+  const token = await readToken();
+  if (!token) throw new Error("NOTION_TOKEN is required to read award photos and project covers");
 
-await rm(outputRoot, { recursive: true, force: true });
-const captures = await buildCaptures();
-const [awards, social] = await Promise.all([buildAwards(token), buildSocialImages(token)]);
+  await rm(outputRoot, { recursive: true, force: true });
+  const captures = await buildCaptures();
+  const [awards, social] = await Promise.all([buildAwards(token), buildSocialImages(token)]);
+  return { captures, awards, social };
+}
+
+const manifest = process.argv.includes("--award-documents")
+  ? JSON.parse(await readFile(manifestPath, "utf8"))
+  : await buildMedia();
+manifest.awardDocuments = await buildAwardDocuments(manifest.awards);
 await mkdir(path.dirname(manifestPath), { recursive: true });
-await writeFile(manifestPath, `${JSON.stringify({ captures, awards, social }, null, 2)}\n`);
+await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);

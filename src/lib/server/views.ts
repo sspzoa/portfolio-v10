@@ -20,6 +20,7 @@ import type {
 const media = mediaManifest as {
   captures: Record<string, Capture[] | undefined>;
   awards: Record<string, PictureSource | undefined>;
+  awardDocuments: Record<string, PictureSource | undefined>;
   social: Record<string, string | undefined>;
 };
 
@@ -61,6 +62,7 @@ function viewAward(award: Award, projects: Project[]): AwardView {
     date: formatMonth(award.date),
     project: project ? { slug: project.slug, name: project.name } : null,
     photo: media.awards[award.id] ?? null,
+    document: media.awardDocuments[award.id] ?? null,
   };
 }
 

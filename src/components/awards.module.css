@@ -14,26 +14,6 @@
     border-top: 1px solid var(--line);
   }
 
-  button {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.5rem;
-    width: 100%;
-    text-align: left;
-
-    span {
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    &:hover strong {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.28em;
-    }
-  }
-
   p {
     display: flex;
     flex-wrap: wrap;
@@ -46,15 +26,100 @@
   }
 }
 
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  text-align: left;
+
+  span {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &[aria-expanded="true"] strong,
+  &:enabled:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+}
+
 .inline {
-  margin-block: 0.9rem 0.5rem;
+  display: block;
+  width: min(100%, 32rem);
+  margin: 0.9rem auto 0.5rem;
+}
+
+.paper {
+  display: block;
+}
+
+.sheet {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.39;
+  perspective: 80rem;
+
+  picture {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: white;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    transition:
+      transform 0.6s ease-in-out,
+      opacity 0.6s steps(2, jump-none);
+  }
+
+  picture + picture {
+    background: var(--wash);
+  }
+
+  &:not([data-original]) picture + picture {
+    transform: rotateY(-180deg);
+    opacity: 0;
+  }
+
+  &[data-original] picture:first-of-type {
+    transform: rotateY(180deg);
+    opacity: 0;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+
+  span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
 }
 
 .bars {
   display: none;
 }
 
-@media (min-width: 56rem) {
+@media screen and (min-width: 56rem) {
   .layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 5rem);
@@ -73,28 +138,59 @@
   .bars {
     position: sticky;
     top: 2rem;
-    display: block;
-    height: min(43rem, 84svh, 58vw);
-    overflow: hidden;
-    container-type: size;
+    display: grid;
+    align-self: start;
+    width: min(100%, 77svh);
+    margin-inline: auto;
+    container-type: inline-size;
+    overflow: clip;
   }
 
   .bar {
-    position: absolute;
-    inset: 0;
-    clip-path: inset(0 calc(100% - var(--to) - 1px) 0 var(--from));
-    background: #cfcabd;
+    grid-area: 1 / 1;
+    min-width: 0;
+    clip-path: inset(0 calc(100% - var(--to) + 1px) 0 var(--from));
     transition: clip-path 0.7s var(--ease);
 
-    img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: auto;
-      max-width: none;
-      height: 100%;
-      translate: calc(var(--center) * 1cqw - 50%) 0;
+    .paper {
+      width: 76%;
+      translate: calc(var(--center) * 1cqw - var(--edge, 50%)) 0;
       transition: translate 0.7s var(--ease);
     }
+
+    &:only-child .paper {
+      width: 100%;
+    }
+
+    &:not([data-on]) {
+      --edge: 6%;
+    }
+
+    &[data-on] ~ .bar {
+      --edge: 94%;
+    }
+
+    &:not([data-on]) .caption {
+      visibility: hidden;
+    }
+
+    &:focus-visible .sheet {
+      outline: 3px solid currentColor;
+      outline-offset: -3px;
+    }
+
+    &:focus-visible .caption span {
+      text-decoration-thickness: 3px;
+    }
+  }
+}
+
+@media print {
+  .inline {
+    display: none;
+  }
+
+  .heading {
+    outline: none;
   }
 }
