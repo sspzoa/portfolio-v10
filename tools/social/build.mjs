@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { splitProjects } from "../../src/lib/content/projects.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -25,10 +26,8 @@ function createIcon(images) {
 
 async function buildIcons() {
   const content = JSON.parse(await readFile(path.join(root, "src/lib/server/content/snapshot.json"), "utf8"));
-  const colors = content.projects
-    .filter((project) => project.scene)
-    .sort((a, b) => a.sceneOrder - b.sceneOrder)
-    .map((project) => project.color);
+  const { scenes } = splitProjects(content.projects);
+  const colors = scenes.map((project) => project.color);
   const width = 28 / colors.length;
   const stripes = colors.map(
     (color, index) => `<path fill="${color}" d="M${index * width} 0h${width}v28H${index * width}z"/>`,

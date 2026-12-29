@@ -3,6 +3,7 @@ import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promi
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import subsetFont from "subset-font";
+import { profile } from "../../src/lib/profile.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const cacheRoot = path.join(root, "node_modules/.cache/fonts");
@@ -46,13 +47,11 @@ const ascii = Array.from({ length: 95 }, (_, index) => String.fromCharCode(32 + 
 const content = JSON.parse(await readFile(path.join(root, "src/lib/server/content/snapshot.json"), "utf8"));
 const captions = await readFile(path.join(root, "tools/media/captions.json"), "utf8");
 const menuGlyphs = await readFile(path.join(root, "tools/fonts/menu-glyphs.txt"), "utf8");
-const profile = await readFile(path.join(root, "src/lib/profile.ts"), "utf8");
-const closing = profile.match(/closing: "([^"]+)"/)[1];
 const sourceFiles = (await readdir(path.join(root, "src"), { recursive: true })).filter((file) => /\.tsx?$/.test(file));
 const interfaceText = await Promise.all(sourceFiles.map((file) => readFile(path.join(root, "src", file), "utf8")));
 
 const sentence = [
-  closing,
+  profile.closing,
   ...content.projects.map((project) => project.scene ?? ""),
   ...content.practices.map((practice) => practice.clause),
 ].join("");

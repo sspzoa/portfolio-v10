@@ -1,22 +1,12 @@
 import "server-only";
 import MarkdownIt from "markdown-it";
+import { hrefSchema } from "~/lib/content/schemas";
 import type { RenderedHtml } from "~/lib/views";
-
-const linkProtocols = ["https:", "http:", "mailto:"];
-
-function allowedHref(value: string): string | null {
-  try {
-    const url = new URL(value.trim());
-    return linkProtocols.includes(url.protocol) ? url.href : null;
-  } catch {
-    return null;
-  }
-}
 
 const markdown = new MarkdownIt("commonmark", { html: false });
 markdown.validateLink = () => true;
 markdown.renderer.rules.link_open = (tokens, index) => {
-  const href = allowedHref(String(tokens[index].attrGet("href") ?? ""));
+  const href = hrefSchema.parse(tokens[index].attrGet("href"));
   let depth = 1;
   for (let end = index + 1; end < tokens.length; end++) {
     if (tokens[end].type === "link_open") depth++;

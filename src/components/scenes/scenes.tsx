@@ -1,4 +1,5 @@
 import { createMemo, For, type JSX, Match, Show, Switch } from "solid-js";
+import { FactRows } from "~/components/fact-rows";
 import { Picture } from "~/components/picture";
 import { colorPair } from "~/lib/color";
 import { captureTransition, workPath } from "~/lib/seo";
@@ -24,11 +25,6 @@ function findCapture(scene: SceneView, device: Capture["device"]) {
   return scene.captures.find((capture) => capture.device === device);
 }
 
-function readCount(scene: SceneView, label: string): number {
-  const value = scene.facts.find((fact) => fact.label === label)?.value ?? "";
-  return Number(value.replace(/\D/g, ""));
-}
-
 export function Scenes(props: { scenes: SceneView[] }) {
   const rows = createMemo(() => arrange(props.scenes));
   return (
@@ -52,26 +48,12 @@ function SceneHeading(props: { scene: SceneView; class?: string }) {
 }
 
 function SceneDetails(props: { scene: SceneView }) {
-  const rows = () =>
-    [
-      { label: "기간", value: props.scene.period },
-      { label: "인원", value: props.scene.team },
-      { label: "맡은 일", value: props.scene.role },
-      ...props.scene.facts,
-    ].filter((row): row is { label: string; value: string } => row.value !== null);
   return (
     <div class={styles.details}>
       <h3>{props.scene.name}</h3>
       <p class={styles.intro}>{props.scene.intro}</p>
       <dl class={styles.facts}>
-        <For each={rows()}>
-          {(row) => (
-            <div>
-              <dt>{row.label}</dt>
-              <dd>{row.value}</dd>
-            </div>
-          )}
-        </For>
+        <FactRows rows={props.scene.details} />
       </dl>
       <Show when={props.scene.factsNote}>{(note) => <p class={styles.note}>{note()}</p>}</Show>
       <WorkLink scene={props.scene} />
@@ -149,8 +131,8 @@ function FeatureScene(props: { scene: SceneView }) {
           </Switch>
         </div>
       </div>
-      <Show when={props.scene.slug === "dimipay-v2" && readCount(props.scene, "결제")}>
-        {(total) => <PaymentField total={total()} highlighted={readCount(props.scene, "얼굴 인식 결제")} />}
+      <Show when={props.scene.payments}>
+        {(payments) => <PaymentField total={payments().total} highlighted={payments().highlighted} />}
       </Show>
     </section>
   );

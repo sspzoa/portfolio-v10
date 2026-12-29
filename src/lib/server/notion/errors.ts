@@ -10,10 +10,6 @@ export class NotionRequestError extends Error {
   get retryable(): boolean {
     return this.status === null || this.status === 429 || this.status >= 500;
   }
-
-  get configurationError(): boolean {
-    return this.status !== null && this.status >= 400 && this.status < 500 && this.status !== 429;
-  }
 }
 
 export class NotionPayloadError extends Error {

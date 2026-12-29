@@ -24,9 +24,20 @@ import {
   titlePropertySchema,
 } from "~/lib/server/notion/schemas";
 
+const sources = {
+  about: "25fcc9b7-2a9c-80f4-a759-000b59d1f09f",
+  practices: "443cc9b7-2a9c-81c9-b7e3-000b07fe15f7",
+  projects: "4314b88e-8d9d-4c21-b890-4ae84eeb9998",
+  careers: "2c6cc9b7-2a9c-81fa-acfd-000bdde3a07f",
+  teams: "b67f0d03-5df5-4cb4-a3e6-0b3e05cf744a",
+  schools: "2c6cc9b7-2a9c-8170-8a33-000bb91df281",
+  awards: "405fc2ab-6a7e-4a82-ad81-32a95f57fc60",
+  skills: "6ea68ec8-532c-4499-9eb7-1ea85b91440b",
+  certificates: "3cedc9df-03cd-4f10-ba58-0285dee8c4c1",
+  activities: "889a539f-82dc-4f83-ab36-340172a96423",
+} satisfies Record<keyof Content, string>;
+
 const newestFirst = [{ property: "date", direction: "descending" }] as const;
-const defaultColor = "#3C3C43";
-const privateSuffix = "(비공개)";
 const noteLabel = "기준";
 
 function pageSchema<Shape extends z.ZodRawShape>(properties: Shape) {
@@ -34,23 +45,22 @@ function pageSchema<Shape extends z.ZodRawShape>(properties: Shape) {
 }
 
 async function collect<PageSchema extends z.ZodType, EntitySchema extends z.ZodType>(options: {
-  source: string;
+  section: keyof Content;
   sorts: readonly NotionSort[];
   page: PageSchema;
   entity: EntitySchema;
   map: (page: z.output<PageSchema>) => z.input<EntitySchema>;
 }): Promise<z.output<EntitySchema>[]> {
-  const pages = await queryDataSource(options.source, options.page, options.sorts);
-  const entities = pages.flatMap((page) => {
-    const entity = options.entity.safeParse(options.map(page));
-    if (entity.success) return [entity.data];
-    console.warn("Content row skipped", {
-      source: options.source,
-      fields: [...new Set(entity.error.issues.map((issue) => issue.path.join(".")))],
-    });
+  const { section, sorts } = options;
+  const pages = await queryDataSource(sources[section], sorts);
+  const entities = pages.flatMap((raw) => {
+    const page = options.page.safeParse(raw);
+    const entity = page.success ? options.entity.safeParse(options.map(page.data)) : null;
+    if (entity?.success) return [entity.data];
+    console.warn("Content row skipped", { section, kind: page.success ? "invalid-entity" : "invalid-page" });
     return [];
   });
-  if (!entities.length) throw new NotionPayloadError(`Notion data source ${options.source} has no valid rows`);
+  if (!entities.length) throw new NotionPayloadError("Notion data source has no valid rows");
   return entities;
 }
 
@@ -87,19 +97,18 @@ const projectPage = pageSchema({
 
 function loadProjects() {
   return collect({
-    source: "4314b88e-8d9d-4c21-b890-4ae84eeb9998",
+    section: "projects",
     sorts: [{ property: "workPeriod", direction: "descending" }],
     page: projectPage,
     entity: projectSchema,
     map: ({ id, properties }) => {
       const slug = readText(properties.slug.rich_text);
-      const color = readText(properties.color.rich_text);
       return {
         id,
         slug: slug || id.replaceAll("-", ""),
         name: readText(properties.name.title),
         summary: readText(properties.shortDescription.rich_text),
-        color: /^#[0-9a-f]{6}$/i.test(color) ? color : defaultColor,
+        color: readText(properties.color.rich_text),
         scene: readOptionalText(properties.scene.rich_text),
         sceneOrder: properties.sceneOrder.number,
         intro: readOptionalText(properties.intro.rich_text),
@@ -110,9 +119,7 @@ function loadProjects() {
         work: readMarkdown(properties.work.rich_text),
         outcome: readMarkdown(properties.outcome.rich_text),
         stack: properties.stack.multi_select.map((option) => option.name),
-        links: readLinks(properties.links.rich_text).map((link) =>
-          link.label.endsWith(privateSuffix) ? { label: link.label, href: null } : link,
-        ),
+        links: readLinks(properties.links.rich_text),
         ...readPeriod(properties.workPeriod),
       };
     },
@@ -121,7 +128,7 @@ function loadProjects() {
 
 function loadAwards() {
   return collect({
-    source: "405fc2ab-6a7e-4a82-ad81-32a95f57fc60",
+    section: "awards",
     sorts: newestFirst,
     page: pageSchema({
       name: titlePropertySchema,
@@ -146,41 +153,31 @@ const placeProperties = {
   date: datePropertySchema,
 };
 
-function loadRoles(source: string) {
-  return collect({
-    source,
-    sorts: newestFirst,
-    page: pageSchema({ ...placeProperties, role: titlePropertySchema }),
-    entity: placeSchema,
-    map: ({ id, properties }) => ({
-      id,
-      name: readText(properties.organization.rich_text) || readText(properties.role.title),
-      role: readOptionalText(properties.role.title),
-      description: readMarkdown(properties.description.rich_text),
-      ...readPeriod(properties.date),
-    }),
-  });
-}
+const rolePage = pageSchema({ ...placeProperties, role: titlePropertySchema });
+const schoolPage = pageSchema({ ...placeProperties, department: titlePropertySchema });
 
-function loadSchools() {
+function loadPlaces(section: "careers" | "teams" | "schools") {
   return collect({
-    source: "2c6cc9b7-2a9c-8170-8a33-000bb91df281",
+    section,
     sorts: newestFirst,
-    page: pageSchema({ ...placeProperties, department: titlePropertySchema }),
+    page: section === "schools" ? schoolPage : rolePage,
     entity: placeSchema,
-    map: ({ id, properties }) => ({
-      id,
-      name: readText(properties.organization.rich_text) || readText(properties.department.title),
-      role: readOptionalText(properties.department.title),
-      description: readMarkdown(properties.description.rich_text),
-      ...readPeriod(properties.date),
-    }),
+    map: ({ id, properties }) => {
+      const role = readText("department" in properties ? properties.department.title : properties.role.title);
+      return {
+        id,
+        name: readText(properties.organization.rich_text) || role,
+        role: role || null,
+        description: readMarkdown(properties.description.rich_text),
+        ...readPeriod(properties.date),
+      };
+    },
   });
 }
 
 function loadPractices() {
   return collect({
-    source: "443cc9b7-2a9c-81c9-b7e3-000b07fe15f7",
+    section: "practices",
     sorts: [{ property: "order", direction: "ascending" }],
     page: pageSchema({ name: titlePropertySchema, body: richTextPropertySchema }),
     entity: practiceSchema,
@@ -194,7 +191,7 @@ function loadPractices() {
 
 function loadSkills() {
   return collect({
-    source: "6ea68ec8-532c-4499-9eb7-1ea85b91440b",
+    section: "skills",
     sorts: [
       { property: "category", direction: "ascending" },
       { property: "name", direction: "ascending" },
@@ -212,7 +209,7 @@ function loadSkills() {
 
 function loadCertificates() {
   return collect({
-    source: "3cedc9df-03cd-4f10-ba58-0285dee8c4c1",
+    section: "certificates",
     sorts: newestFirst,
     page: pageSchema({
       name: titlePropertySchema,
@@ -233,7 +230,7 @@ function loadCertificates() {
 
 function loadActivities() {
   return collect({
-    source: "889a539f-82dc-4f83-ab36-340172a96423",
+    section: "activities",
     sorts: newestFirst,
     page: pageSchema({
       name: titlePropertySchema,
@@ -253,23 +250,23 @@ function loadActivities() {
 }
 
 async function loadAbout() {
-  const [entry] = await collect({
-    source: "25fcc9b7-2a9c-80f4-a759-000b59d1f09f",
+  const [about] = await collect({
+    section: "about",
     sorts: [],
     page: pageSchema({ content: richTextPropertySchema }),
-    entity: z.object({ content: z.string().min(1) }),
-    map: ({ properties }) => ({ content: readMarkdown(properties.content.rich_text) ?? "" }),
+    entity: z.string().min(1),
+    map: ({ properties }) => readMarkdown(properties.content.rich_text) ?? "",
   });
-  return entry.content;
+  return about;
 }
 
 export const contentLoaders: { [Key in keyof Content]: () => Promise<Content[Key]> } = {
   about: loadAbout,
   practices: loadPractices,
   projects: loadProjects,
-  careers: () => loadRoles("2c6cc9b7-2a9c-81fa-acfd-000bdde3a07f"),
-  teams: () => loadRoles("b67f0d03-5df5-4cb4-a3e6-0b3e05cf744a"),
-  schools: loadSchools,
+  careers: () => loadPlaces("careers"),
+  teams: () => loadPlaces("teams"),
+  schools: () => loadPlaces("schools"),
   awards: loadAwards,
   skills: loadSkills,
   certificates: loadCertificates,

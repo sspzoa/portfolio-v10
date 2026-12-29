@@ -1,5 +1,7 @@
 import type { Fact, ProjectLink } from "~/lib/content/schemas";
 
+export type { Fact };
+
 export type RenderedHtml = string & { readonly __renderedHtml: unique symbol };
 
 export interface PictureSource {
@@ -31,20 +33,21 @@ export interface SceneView {
   clause: string;
   color: string;
   intro: string;
-  role: string | null;
-  team: string | null;
-  period: string | null;
-  facts: Fact[];
+  details: Fact[];
   factsNote: string | null;
+  payments: { total: number; highlighted: number } | null;
   award: string | null;
   captures: Capture[];
 }
 
-export interface WorkSummary {
+interface WorkPreview {
   slug: string;
   name: string;
   summary: string;
   color: string;
+}
+
+export interface WorkSummary extends WorkPreview {
   period: string | null;
   award: string | null;
   capture: Capture | null;
@@ -53,7 +56,6 @@ export interface WorkSummary {
 export type PlaceGroup = "일" | "팀" | "학교";
 
 export interface PlaceView {
-  id: string;
   group: PlaceGroup;
   name: string;
   role: string | null;
@@ -64,7 +66,6 @@ export interface PlaceView {
 }
 
 export interface RecordView {
-  id: string;
   name: string;
   note: string | null;
   date: string | null;
@@ -81,7 +82,7 @@ export interface HomeView {
   scenes: SceneView[];
   works: WorkSummary[];
   about: RenderedHtml;
-  practices: { id: string; clause: string; body: string }[];
+  practices: { clause: string; body: string }[];
   places: PlaceView[];
   awards: AwardView[];
   talks: RecordView[];
@@ -91,25 +92,18 @@ export interface HomeView {
   extendedFonts: boolean;
 }
 
-export interface WorkView {
-  slug: string;
-  name: string;
-  summary: string;
-  color: string;
+export interface WorkView extends WorkPreview {
   clause: string | null;
-  role: string | null;
-  team: string | null;
-  period: string | null;
-  stack: string[];
+  details: Fact[];
   links: ProjectLink[];
   facts: Fact[];
   factsNote: string | null;
   problem: RenderedHtml | null;
   work: RenderedHtml | null;
   outcome: RenderedHtml | null;
-  awards: AwardView[];
+  awards: Pick<AwardView, "name" | "tier">[];
   captures: Capture[];
   socialImage: string;
-  next: WorkSummary;
+  next: WorkPreview;
   extendedFonts: boolean;
 }

@@ -1,11 +1,12 @@
 import "server-only";
+import { getRequestEvent } from "solid-js/web";
 import { type Content, contentSchema } from "~/lib/content/schemas";
 import snapshot from "~/lib/server/content/snapshot.json";
 import { contentLoaders } from "~/lib/server/content/sources";
 import { EnvironmentError } from "~/lib/server/env";
 import { NotionPayloadError, NotionRequestError } from "~/lib/server/notion/errors";
 
-export interface ContentState {
+interface ContentState {
   content: Content;
   stale: (keyof Content)[];
 }
@@ -17,7 +18,7 @@ const sections = Object.keys(contentLoaders) as (keyof Content)[];
 const bundled = contentSchema.parse(snapshot);
 
 let cached: (ContentState & { expires: number }) | undefined;
-let pending: { state: Promise<ContentState>; startedAt: number } | undefined;
+let pending: Promise<ContentState> | undefined;
 
 function describeFailure(error: unknown) {
   if (error instanceof NotionRequestError) {
@@ -34,43 +35,43 @@ function describeFailure(error: unknown) {
 }
 
 async function refresh(): Promise<ContentState> {
-  const results = await Promise.allSettled(sections.map((section) => contentLoaders[section]()));
-  const loaded: Partial<Record<keyof Content, unknown>> = {};
-  const stale: (keyof Content)[] = [];
-  results.forEach((result, index) => {
-    const section = sections[index];
-    if (result.status === "fulfilled") {
-      loaded[section] = result.value;
-      return;
+  const content = { ...(cached?.content ?? bundled) };
+  async function loadSection<Key extends keyof Content>(section: Key) {
+    try {
+      content[section] = await contentLoaders[section]();
+      return null;
+    } catch (error) {
+      console.error("Content section failed", { section, ...describeFailure(error) });
+      return section;
     }
-    stale.push(section);
-    console.error("Content section failed", { section, ...describeFailure(result.reason) });
-  });
-  cached = {
-    content: { ...(cached?.content ?? bundled), ...loaded } as Content,
-    stale,
-    expires: Date.now() + (stale.length ? retryAfter : freshFor),
-  };
+  }
+  const results = await Promise.all(sections.map(loadSection));
+  const stale = results.filter((section) => section !== null);
+  cached = { content, stale, expires: Date.now() + (stale.length ? retryAfter : freshFor) };
   return cached;
 }
 
-export async function getContent(): Promise<ContentState> {
-  if (cached && cached.expires > Date.now()) return cached;
-  pending ??= {
-    state: refresh().finally(() => {
-      pending = undefined;
-    }),
-    startedAt: Date.now(),
-  };
-  const { state, startedAt } = pending;
+function refreshWithDeadline(): Promise<ContentState> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const fallback = new Promise<ContentState>((resolve) => {
-    timer = setTimeout(
-      () => resolve({ content: cached?.content ?? bundled, stale: sections }),
-      Math.max(0, startedAt + deadline - Date.now()),
-    );
+    timer = setTimeout(() => resolve({ content: cached?.content ?? bundled, stale: sections }), deadline);
   });
-  const result = await Promise.race([state, fallback]);
-  clearTimeout(timer);
-  return result;
+  const state = refresh().finally(() => {
+    clearTimeout(timer);
+    pending = undefined;
+  });
+  return Promise.race([state, fallback]);
+}
+
+export async function getContent(): Promise<ContentState> {
+  let state: ContentState;
+  if (cached && cached.expires > Date.now()) {
+    state = cached;
+  } else {
+    pending ??= refreshWithDeadline();
+    state = await pending;
+  }
+  const event = getRequestEvent();
+  if (event && state.stale.length) event.locals.stale = true;
+  return state;
 }

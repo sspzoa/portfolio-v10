@@ -1,22 +1,15 @@
 import { query } from "@solidjs/router";
-import { getRequestEvent } from "solid-js/web";
-
-async function readContent() {
-  const { getContent } = await import("~/lib/server/content/load");
-  const { content, stale } = await getContent();
-  const event = getRequestEvent();
-  if (event && stale.length) event.locals.stale = true;
-  return content;
-}
+import { getContent } from "~/lib/server/content/load";
+import { createHomeView, createWorkView } from "~/lib/server/views";
 
 export const getHome = query(async () => {
   "use server";
-  const { createHomeView } = await import("~/lib/server/views");
-  return createHomeView(await readContent());
+  const { content } = await getContent();
+  return createHomeView(content);
 }, "home");
 
 export const getWork = query(async (slug: string) => {
   "use server";
-  const { createWorkView } = await import("~/lib/server/views");
-  return createWorkView(await readContent(), slug);
+  const { content } = await getContent();
+  return createWorkView(content, slug);
 }, "work");

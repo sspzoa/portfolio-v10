@@ -4,16 +4,26 @@ const dateSchema = z.iso.date().nullable();
 
 const periodFields = { start: dateSchema, end: dateSchema };
 
-export const factSchema = z.object({ label: z.string().min(1), value: z.string().min(1) });
+const factSchema = z.object({ label: z.string().min(1), value: z.string().min(1) });
 
-export const linkSchema = z.object({ label: z.string().min(1), href: z.url().nullable() });
+export const hrefSchema = z
+  .url({ protocol: /^(https?|mailto)$/, normalize: true })
+  .nullable()
+  .catch(null);
+
+const linkSchema = z
+  .object({ label: z.string().min(1), href: hrefSchema })
+  .transform(({ label, href }) => ({ label, href: label.endsWith("(비공개)") ? null : href }));
 
 export const projectSchema = z.object({
   id: z.string(),
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   name: z.string().min(1),
   summary: z.string(),
-  color: z.string().regex(/^#[0-9a-f]{6}$/i),
+  color: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i)
+    .catch("#3C3C43"),
   scene: z.string().nullable(),
   sceneOrder: z.number().nullable(),
   intro: z.string().nullable(),
@@ -88,7 +98,6 @@ export type ProjectLink = z.infer<typeof linkSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Award = z.infer<typeof awardSchema>;
 export type Place = z.infer<typeof placeSchema>;
-export type Practice = z.infer<typeof practiceSchema>;
 export type Skill = z.infer<typeof skillSchema>;
 export type Certificate = z.infer<typeof certificateSchema>;
 export type Activity = z.infer<typeof activitySchema>;

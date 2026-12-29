@@ -1,4 +1,5 @@
 import { For, type JSX, Show } from "solid-js";
+import { FactRows } from "~/components/fact-rows";
 import { Picture } from "~/components/picture";
 import { RichText } from "~/components/rich-text";
 import { SiteFooter } from "~/components/site-footer";
@@ -16,14 +17,6 @@ const captureSizes: Record<Capture["device"], string> = {
 };
 
 export function WorkPage(props: { work: WorkView }) {
-  const facts = () =>
-    [
-      { label: "기간", value: props.work.period },
-      { label: "인원", value: props.work.team },
-      { label: "맡은 일", value: props.work.role },
-      { label: "기술", value: props.work.stack.join(", ") || null },
-    ].filter((fact): fact is { label: string; value: string } => fact.value !== null);
-
   return (
     <div style={colorPair(props.work.color)}>
       <header class={styles.header} data-work={props.work.slug}>
@@ -42,14 +35,7 @@ export function WorkPage(props: { work: WorkView }) {
       <main class={styles.main}>
         <div class={styles.aside}>
           <dl>
-            <For each={facts()}>
-              {(fact) => (
-                <div>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              )}
-            </For>
+            <FactRows rows={props.work.details} />
             <Show when={props.work.links.length}>
               <div>
                 <dt>링크</dt>
@@ -94,14 +80,7 @@ export function WorkPage(props: { work: WorkView }) {
         <div class={styles.story}>
           <Show when={props.work.facts.length}>
             <dl class={styles.numbers}>
-              <For each={props.work.facts}>
-                {(fact) => (
-                  <div>
-                    <dt>{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </div>
-                )}
-              </For>
+              <FactRows rows={props.work.facts} />
             </dl>
             <Show when={props.work.factsNote}>{(note) => <p class={styles.note}>{note()}</p>}</Show>
           </Show>
@@ -110,7 +89,7 @@ export function WorkPage(props: { work: WorkView }) {
           <Chapter title="그래서 어떻게 됐나" html={props.work.outcome} />
         </div>
       </main>
-      <Next work={props.work} />
+      <Next work={props.work.next} />
       <SiteFooter />
     </div>
   );
@@ -158,14 +137,14 @@ function Chapter(props: { title: string; html: RenderedHtml | null }): JSX.Eleme
   );
 }
 
-function Next(props: { work: WorkView }) {
+function Next(props: { work: WorkView["next"] }) {
   return (
     <nav aria-label="다음 작업" class={styles.following}>
-      <a href={workPath(props.work.next.slug)} class={styles.next} style={colorPair(props.work.next.color)}>
+      <a href={workPath(props.work.slug)} class={styles.next} style={colorPair(props.work.color)}>
         <span class={styles.inner}>
           <small>다음 작업</small>
-          <strong>{props.work.next.name}</strong>
-          <span>{props.work.next.summary}</span>
+          <strong>{props.work.name}</strong>
+          <span>{props.work.summary}</span>
         </span>
       </a>
     </nav>
